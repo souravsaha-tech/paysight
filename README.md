@@ -11,10 +11,12 @@ and classify unmatched payments using ingestion watermarks, ISO 20022 status evi
 identifier lineage.
 
 **Model-agnostic by design.** Every decision that changes an answer (validation, access control,
-exception classification) is made outside the model. PaySight's guarantees therefore hold for any
-LLM, survive model upgrades, and are verified in this repository with no LLM in the loop: the
-gateway is driven by single and compound plan errors, hostile plan variants and a stochastic
-adversarial planner, and every query it admits is checked by an independent SQL checker.
+exception classification) is made outside the model, so the same checks apply whichever LLM
+produces the plan, and they are tested in this repository with no LLM in the loop: the gateway is
+driven by single and compound plan errors, hostile plan variants, boundary cases and a stochastic
+adversarial planner, and every query it admits is examined by an independent, parser-based checker
+of selected SQL safety invariants. The results show robustness within this threat model, not a
+formal guarantee for arbitrary inputs.
 
 **Data.** All data is synthetic, produced by the generator in `paysight/generator.py`. It mirrors the
 structure of production payment flows (ISO 20022 pacs.008 instructions, pacs.002 status reports,

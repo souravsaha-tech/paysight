@@ -1,0 +1,16 @@
+{
+  "note": "Stochastic adversarial planner of experiments/stress.py (seed 2027, 100,000 plans) run against the previous gateway release (experiments/baselines/gateway_prev.py), before the hardening found by this test.",
+  "plans": 100000,
+  "accepted": 7303,
+  "uncaught_exceptions": 1953,
+  "accepted_plans_violating_invariants": {
+    "I3": 44,
+    "I2": 84,
+    "I1": 77,
+    "I6": 3
+  },
+  "accepted_plans_violating_any_invariant": 206,
+  "accepted_plans_failing_at_execution": 2374,
+  "confirmed_bypass": "aggregate alias inlined into SQL: alias \"n, list(payment_txn.debtor_name) AS names\" returned debtor names to the analyst role",
+  "gateway_file": "experiments/baselines/gateway_prev.py"
+}

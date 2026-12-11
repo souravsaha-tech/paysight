@@ -1,0 +1,9 @@
+duckdb==2.0.1
+numpy==2.5.5
+pyarrow==26.0.1
+PyYAML>=6.0
+pytest>=8.0
+# optional, only for experiments/llm_eval.py with a real model:
+# anthropic
+# openai
+matplotlib==3.11.2   # figures only

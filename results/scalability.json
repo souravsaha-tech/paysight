@@ -1,0 +1,52 @@
+{
+  "1000000": {
+    "visible_records": 4677430,
+    "tables": {
+      "payment_txn": 999839,
+      "status_report": 1910003,
+      "settlement": 885137,
+      "id_map": 882391,
+      "incident": 60
+    },
+    "db_size_mb": 89.51171875,
+    "build_s": 4.0808072470000525,
+    "unmatched": 50504,
+    "algorithm1_s": 0.400874908999981,
+    "dq_rules_s": 0.3984054359999618,
+    "validation_median_us": 81.55399996212509,
+    "validation_plus_compile_median_ms": 0.0947129999531171,
+    "execution_median_ms": 13.716224999939186,
+    "execution_p95_ms": 143.51769739996598,
+    "gateway_share_median_pct": 0.6824140117420434,
+    "throughput_1_thread_qps": 25.6,
+    "throughput_4_threads_qps": 30.55
+  },
+  "5000000": {
+    "visible_records": 23382737,
+    "tables": {
+      "payment_txn": 4999067,
+      "status_report": 9548034,
+      "settlement": 4424413,
+      "id_map": 4411163,
+      "incident": 60
+    },
+    "db_size_mb": 463.26171875,
+    "build_s": 19.55567472100006,
+    "unmatched": 252093,
+    "algorithm1_s": 2.945302120000065,
+    "dq_rules_s": 1.9041187450000052,
+    "validation_median_us": 86.86799992574379,
+    "validation_plus_compile_median_ms": 0.1006830000278569,
+    "execution_median_ms": 64.00446999998621,
+    "execution_p95_ms": 618.6082263999878,
+    "gateway_share_median_pct": 0.1509757006439716,
+    "throughput_1_thread_qps": 6.4,
+    "throughput_4_threads_qps": 6.45
+  },
+  "machine": {
+    "cpus": 2,
+    "python": "3.13.18",
+    "duckdb": "2.0.1",
+    "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39"
+  }
+}

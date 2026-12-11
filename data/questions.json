@@ -1,0 +1,6584 @@
+[
+ {
+  "id": "R00",
+  "category": "retrieval",
+  "question": "List RTGS payments in USD authorized between 06 Nov 06:00 and 06 Nov 12:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "USD"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 06:00:00",
+    "to": "2026-11-06 12:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R01",
+  "category": "retrieval",
+  "question": "How many INSTANT payments were authorized between 07 Nov 22:00 and 07 Nov 23:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 22:00:00",
+    "to": "2026-11-07 23:00:00"
+   },
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 1
+  }
+ },
+ {
+  "id": "R02",
+  "category": "retrieval",
+  "question": "What is the total amount of ACH payments to creditor agent BANK005 between 06 Nov 04:00 and 06 Nov 06:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "payment_txn.creditor_agent",
+     "op": "=",
+     "value": "BANK005"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 04:00:00",
+    "to": "2026-11-06 06:00:00"
+   },
+   "group_by": [
+    "payment_txn.currency"
+   ],
+   "aggregates": [
+    {
+     "fn": "sum",
+     "field": "payment_txn.amount",
+     "as": "total"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "R03",
+  "category": "retrieval",
+  "question": "Which incidents affected RTGS between 07 Nov 06:00 and 07 Nov 07:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "incident"
+   ],
+   "filters": [
+    {
+     "field": "incident.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "incident.start_time",
+    "from": "2026-11-07 06:00:00",
+    "to": "2026-11-07 07:00:00"
+   },
+   "output": [
+    "incident.incident_id",
+    "incident.summary"
+   ],
+   "limit": 100
+  }
+ },
+ {
+  "id": "R04",
+  "category": "retrieval",
+  "question": "List payments above 25000 GBP authorized between 06 Nov 07:00 and 06 Nov 13:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.amount",
+     "op": ">",
+     "value": 25000
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "GBP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 07:00:00",
+    "to": "2026-11-06 13:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.scheme",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R05",
+  "category": "retrieval",
+  "question": "List INSTANT payments in USD authorized between 08 Nov 02:00 and 08 Nov 03:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "USD"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 02:00:00",
+    "to": "2026-11-08 03:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R06",
+  "category": "retrieval",
+  "question": "How many INSTANT payments were authorized between 08 Nov 23:00 and 09 Nov 00:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 23:00:00",
+    "to": "2026-11-09 00:00:00"
+   },
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 1
+  }
+ },
+ {
+  "id": "R07",
+  "category": "retrieval",
+  "question": "What is the total amount of INSTANT payments to creditor agent BANK034 between 06 Nov 18:00 and 07 Nov 00:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "payment_txn.creditor_agent",
+     "op": "=",
+     "value": "BANK034"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 18:00:00",
+    "to": "2026-11-07 00:00:00"
+   },
+   "group_by": [
+    "payment_txn.currency"
+   ],
+   "aggregates": [
+    {
+     "fn": "sum",
+     "field": "payment_txn.amount",
+     "as": "total"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "R08",
+  "category": "retrieval",
+  "question": "Which incidents affected INSTANT between 06 Nov 23:00 and 07 Nov 02:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "incident"
+   ],
+   "filters": [
+    {
+     "field": "incident.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "incident.start_time",
+    "from": "2026-11-06 23:00:00",
+    "to": "2026-11-07 02:00:00"
+   },
+   "output": [
+    "incident.incident_id",
+    "incident.summary"
+   ],
+   "limit": 100
+  }
+ },
+ {
+  "id": "R09",
+  "category": "retrieval",
+  "question": "List payments above 5000 GBP authorized between 07 Nov 23:00 and 08 Nov 01:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.amount",
+     "op": ">",
+     "value": 5000
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "GBP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 23:00:00",
+    "to": "2026-11-08 01:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.scheme",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R10",
+  "category": "retrieval",
+  "question": "List ACH payments in GBP authorized between 06 Nov 07:00 and 06 Nov 08:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "GBP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 07:00:00",
+    "to": "2026-11-06 08:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R11",
+  "category": "retrieval",
+  "question": "How many ACH payments were authorized between 08 Nov 06:00 and 08 Nov 12:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 06:00:00",
+    "to": "2026-11-08 12:00:00"
+   },
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 1
+  }
+ },
+ {
+  "id": "R12",
+  "category": "retrieval",
+  "question": "What is the total amount of RTGS payments to creditor agent BANK019 between 07 Nov 22:00 and 08 Nov 04:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "payment_txn.creditor_agent",
+     "op": "=",
+     "value": "BANK019"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 22:00:00",
+    "to": "2026-11-08 04:00:00"
+   },
+   "group_by": [
+    "payment_txn.currency"
+   ],
+   "aggregates": [
+    {
+     "fn": "sum",
+     "field": "payment_txn.amount",
+     "as": "total"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "R13",
+  "category": "retrieval",
+  "question": "Which incidents affected INSTANT between 06 Nov 10:00 and 06 Nov 12:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "incident"
+   ],
+   "filters": [
+    {
+     "field": "incident.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "incident.start_time",
+    "from": "2026-11-06 10:00:00",
+    "to": "2026-11-06 12:00:00"
+   },
+   "output": [
+    "incident.incident_id",
+    "incident.summary"
+   ],
+   "limit": 100
+  }
+ },
+ {
+  "id": "R14",
+  "category": "retrieval",
+  "question": "List payments above 25000 EUR authorized between 07 Nov 19:00 and 08 Nov 01:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.amount",
+     "op": ">",
+     "value": 25000
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "EUR"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 19:00:00",
+    "to": "2026-11-08 01:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.scheme",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R15",
+  "category": "retrieval",
+  "question": "List RTGS payments in EUR authorized between 06 Nov 15:00 and 06 Nov 16:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "EUR"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 15:00:00",
+    "to": "2026-11-06 16:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R16",
+  "category": "retrieval",
+  "question": "How many ACH payments were authorized between 07 Nov 19:00 and 07 Nov 21:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 19:00:00",
+    "to": "2026-11-07 21:00:00"
+   },
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 1
+  }
+ },
+ {
+  "id": "R17",
+  "category": "retrieval",
+  "question": "What is the total amount of INSTANT payments to creditor agent BANK004 between 06 Nov 05:00 and 06 Nov 11:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "payment_txn.creditor_agent",
+     "op": "=",
+     "value": "BANK004"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 05:00:00",
+    "to": "2026-11-06 11:00:00"
+   },
+   "group_by": [
+    "payment_txn.currency"
+   ],
+   "aggregates": [
+    {
+     "fn": "sum",
+     "field": "payment_txn.amount",
+     "as": "total"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "R18",
+  "category": "retrieval",
+  "question": "Which incidents affected ACH between 07 Nov 19:00 and 07 Nov 22:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "incident"
+   ],
+   "filters": [
+    {
+     "field": "incident.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "incident.start_time",
+    "from": "2026-11-07 19:00:00",
+    "to": "2026-11-07 22:00:00"
+   },
+   "output": [
+    "incident.incident_id",
+    "incident.summary"
+   ],
+   "limit": 100
+  }
+ },
+ {
+  "id": "R19",
+  "category": "retrieval",
+  "question": "List payments above 5000 EUR authorized between 08 Nov 10:00 and 08 Nov 16:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.amount",
+     "op": ">",
+     "value": 5000
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "EUR"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 10:00:00",
+    "to": "2026-11-08 16:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.scheme",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R20",
+  "category": "retrieval",
+  "question": "List INSTANT payments in EUR authorized between 06 Nov 08:00 and 06 Nov 14:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "EUR"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 08:00:00",
+    "to": "2026-11-06 14:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R21",
+  "category": "retrieval",
+  "question": "How many INSTANT payments were authorized between 08 Nov 09:00 and 08 Nov 12:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 09:00:00",
+    "to": "2026-11-08 12:00:00"
+   },
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 1
+  }
+ },
+ {
+  "id": "R22",
+  "category": "retrieval",
+  "question": "What is the total amount of RTGS payments to creditor agent BANK001 between 07 Nov 20:00 and 08 Nov 02:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "payment_txn.creditor_agent",
+     "op": "=",
+     "value": "BANK001"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 20:00:00",
+    "to": "2026-11-08 02:00:00"
+   },
+   "group_by": [
+    "payment_txn.currency"
+   ],
+   "aggregates": [
+    {
+     "fn": "sum",
+     "field": "payment_txn.amount",
+     "as": "total"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "R23",
+  "category": "retrieval",
+  "question": "Which incidents affected RTGS between 06 Nov 14:00 and 06 Nov 16:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "incident"
+   ],
+   "filters": [
+    {
+     "field": "incident.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "incident.start_time",
+    "from": "2026-11-06 14:00:00",
+    "to": "2026-11-06 16:00:00"
+   },
+   "output": [
+    "incident.incident_id",
+    "incident.summary"
+   ],
+   "limit": 100
+  }
+ },
+ {
+  "id": "R24",
+  "category": "retrieval",
+  "question": "List payments above 5000 USD authorized between 07 Nov 12:00 and 07 Nov 14:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.amount",
+     "op": ">",
+     "value": 5000
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "USD"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 12:00:00",
+    "to": "2026-11-07 14:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.scheme",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R25",
+  "category": "retrieval",
+  "question": "List ACH payments in USD authorized between 08 Nov 02:00 and 08 Nov 08:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "USD"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 02:00:00",
+    "to": "2026-11-08 08:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R26",
+  "category": "retrieval",
+  "question": "How many RTGS payments were authorized between 08 Nov 09:00 and 08 Nov 11:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 09:00:00",
+    "to": "2026-11-08 11:00:00"
+   },
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 1
+  }
+ },
+ {
+  "id": "R27",
+  "category": "retrieval",
+  "question": "What is the total amount of RTGS payments to creditor agent BANK027 between 06 Nov 17:00 and 06 Nov 20:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "payment_txn.creditor_agent",
+     "op": "=",
+     "value": "BANK027"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 17:00:00",
+    "to": "2026-11-06 20:00:00"
+   },
+   "group_by": [
+    "payment_txn.currency"
+   ],
+   "aggregates": [
+    {
+     "fn": "sum",
+     "field": "payment_txn.amount",
+     "as": "total"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "R28",
+  "category": "retrieval",
+  "question": "Which incidents affected ACH between 07 Nov 21:00 and 08 Nov 03:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "incident"
+   ],
+   "filters": [
+    {
+     "field": "incident.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "incident.start_time",
+    "from": "2026-11-07 21:00:00",
+    "to": "2026-11-08 03:00:00"
+   },
+   "output": [
+    "incident.incident_id",
+    "incident.summary"
+   ],
+   "limit": 100
+  }
+ },
+ {
+  "id": "R29",
+  "category": "retrieval",
+  "question": "List payments above 5000 EUR authorized between 06 Nov 19:00 and 06 Nov 21:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.amount",
+     "op": ">",
+     "value": 5000
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "EUR"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 19:00:00",
+    "to": "2026-11-06 21:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.scheme",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R30",
+  "category": "retrieval",
+  "question": "List INSTANT payments in USD authorized between 07 Nov 05:00 and 07 Nov 07:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "USD"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 05:00:00",
+    "to": "2026-11-07 07:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R31",
+  "category": "retrieval",
+  "question": "How many INSTANT payments were authorized between 07 Nov 09:00 and 07 Nov 11:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 09:00:00",
+    "to": "2026-11-07 11:00:00"
+   },
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 1
+  }
+ },
+ {
+  "id": "R32",
+  "category": "retrieval",
+  "question": "What is the total amount of RTGS payments to creditor agent BANK034 between 08 Nov 05:00 and 08 Nov 07:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "payment_txn.creditor_agent",
+     "op": "=",
+     "value": "BANK034"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 05:00:00",
+    "to": "2026-11-08 07:00:00"
+   },
+   "group_by": [
+    "payment_txn.currency"
+   ],
+   "aggregates": [
+    {
+     "fn": "sum",
+     "field": "payment_txn.amount",
+     "as": "total"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "R33",
+  "category": "retrieval",
+  "question": "Which incidents affected RTGS between 06 Nov 16:00 and 06 Nov 19:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "incident"
+   ],
+   "filters": [
+    {
+     "field": "incident.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "incident.start_time",
+    "from": "2026-11-06 16:00:00",
+    "to": "2026-11-06 19:00:00"
+   },
+   "output": [
+    "incident.incident_id",
+    "incident.summary"
+   ],
+   "limit": 100
+  }
+ },
+ {
+  "id": "R34",
+  "category": "retrieval",
+  "question": "List payments above 25000 GBP authorized between 08 Nov 10:00 and 08 Nov 11:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.amount",
+     "op": ">",
+     "value": 25000
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "GBP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 10:00:00",
+    "to": "2026-11-08 11:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.scheme",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R35",
+  "category": "retrieval",
+  "question": "List ACH payments in EUR authorized between 08 Nov 03:00 and 08 Nov 09:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "EUR"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 03:00:00",
+    "to": "2026-11-08 09:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R36",
+  "category": "retrieval",
+  "question": "How many RTGS payments were authorized between 08 Nov 03:00 and 08 Nov 09:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 03:00:00",
+    "to": "2026-11-08 09:00:00"
+   },
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 1
+  }
+ },
+ {
+  "id": "R37",
+  "category": "retrieval",
+  "question": "What is the total amount of INSTANT payments to creditor agent BANK028 between 07 Nov 02:00 and 07 Nov 03:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "payment_txn.creditor_agent",
+     "op": "=",
+     "value": "BANK028"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 02:00:00",
+    "to": "2026-11-07 03:00:00"
+   },
+   "group_by": [
+    "payment_txn.currency"
+   ],
+   "aggregates": [
+    {
+     "fn": "sum",
+     "field": "payment_txn.amount",
+     "as": "total"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "R38",
+  "category": "retrieval",
+  "question": "Which incidents affected INSTANT between 06 Nov 06:00 and 06 Nov 09:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "incident"
+   ],
+   "filters": [
+    {
+     "field": "incident.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "incident.start_time",
+    "from": "2026-11-06 06:00:00",
+    "to": "2026-11-06 09:00:00"
+   },
+   "output": [
+    "incident.incident_id",
+    "incident.summary"
+   ],
+   "limit": 100
+  }
+ },
+ {
+  "id": "R39",
+  "category": "retrieval",
+  "question": "List payments above 5000 USD authorized between 08 Nov 20:00 and 08 Nov 22:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.amount",
+     "op": ">",
+     "value": 5000
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "USD"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 20:00:00",
+    "to": "2026-11-08 22:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.scheme",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R40",
+  "category": "retrieval",
+  "question": "List RTGS payments in GBP authorized between 06 Nov 09:00 and 06 Nov 10:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "GBP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 09:00:00",
+    "to": "2026-11-06 10:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R41",
+  "category": "retrieval",
+  "question": "How many INSTANT payments were authorized between 06 Nov 19:00 and 07 Nov 01:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 19:00:00",
+    "to": "2026-11-07 01:00:00"
+   },
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 1
+  }
+ },
+ {
+  "id": "R42",
+  "category": "retrieval",
+  "question": "What is the total amount of ACH payments to creditor agent BANK030 between 07 Nov 22:00 and 08 Nov 01:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "payment_txn.creditor_agent",
+     "op": "=",
+     "value": "BANK030"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 22:00:00",
+    "to": "2026-11-08 01:00:00"
+   },
+   "group_by": [
+    "payment_txn.currency"
+   ],
+   "aggregates": [
+    {
+     "fn": "sum",
+     "field": "payment_txn.amount",
+     "as": "total"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "R43",
+  "category": "retrieval",
+  "question": "Which incidents affected INSTANT between 08 Nov 11:00 and 08 Nov 17:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "incident"
+   ],
+   "filters": [
+    {
+     "field": "incident.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "incident.start_time",
+    "from": "2026-11-08 11:00:00",
+    "to": "2026-11-08 17:00:00"
+   },
+   "output": [
+    "incident.incident_id",
+    "incident.summary"
+   ],
+   "limit": 100
+  }
+ },
+ {
+  "id": "R44",
+  "category": "retrieval",
+  "question": "List payments above 5000 EUR authorized between 06 Nov 10:00 and 06 Nov 13:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.amount",
+     "op": ">",
+     "value": 5000
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "EUR"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 10:00:00",
+    "to": "2026-11-06 13:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.scheme",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R45",
+  "category": "retrieval",
+  "question": "List INSTANT payments in GBP authorized between 07 Nov 09:00 and 07 Nov 12:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "GBP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 09:00:00",
+    "to": "2026-11-07 12:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R46",
+  "category": "retrieval",
+  "question": "How many RTGS payments were authorized between 08 Nov 18:00 and 08 Nov 20:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 18:00:00",
+    "to": "2026-11-08 20:00:00"
+   },
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 1
+  }
+ },
+ {
+  "id": "R47",
+  "category": "retrieval",
+  "question": "What is the total amount of INSTANT payments to creditor agent BANK034 between 06 Nov 18:00 and 06 Nov 21:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "payment_txn.creditor_agent",
+     "op": "=",
+     "value": "BANK034"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 18:00:00",
+    "to": "2026-11-06 21:00:00"
+   },
+   "group_by": [
+    "payment_txn.currency"
+   ],
+   "aggregates": [
+    {
+     "fn": "sum",
+     "field": "payment_txn.amount",
+     "as": "total"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "R48",
+  "category": "retrieval",
+  "question": "Which incidents affected INSTANT between 06 Nov 11:00 and 06 Nov 14:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "incident"
+   ],
+   "filters": [
+    {
+     "field": "incident.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "incident.start_time",
+    "from": "2026-11-06 11:00:00",
+    "to": "2026-11-06 14:00:00"
+   },
+   "output": [
+    "incident.incident_id",
+    "incident.summary"
+   ],
+   "limit": 100
+  }
+ },
+ {
+  "id": "R49",
+  "category": "retrieval",
+  "question": "List payments above 10000 EUR authorized between 06 Nov 21:00 and 07 Nov 00:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.amount",
+     "op": ">",
+     "value": 10000
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "EUR"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 21:00:00",
+    "to": "2026-11-07 00:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.scheme",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R50",
+  "category": "retrieval",
+  "question": "List INSTANT payments in GBP authorized between 07 Nov 04:00 and 07 Nov 07:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "GBP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 04:00:00",
+    "to": "2026-11-07 07:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R51",
+  "category": "retrieval",
+  "question": "How many ACH payments were authorized between 08 Nov 03:00 and 08 Nov 05:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 03:00:00",
+    "to": "2026-11-08 05:00:00"
+   },
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 1
+  }
+ },
+ {
+  "id": "R52",
+  "category": "retrieval",
+  "question": "What is the total amount of ACH payments to creditor agent BANK031 between 08 Nov 18:00 and 08 Nov 20:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "payment_txn.creditor_agent",
+     "op": "=",
+     "value": "BANK031"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 18:00:00",
+    "to": "2026-11-08 20:00:00"
+   },
+   "group_by": [
+    "payment_txn.currency"
+   ],
+   "aggregates": [
+    {
+     "fn": "sum",
+     "field": "payment_txn.amount",
+     "as": "total"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "R53",
+  "category": "retrieval",
+  "question": "Which incidents affected RTGS between 06 Nov 03:00 and 06 Nov 04:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "incident"
+   ],
+   "filters": [
+    {
+     "field": "incident.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "incident.start_time",
+    "from": "2026-11-06 03:00:00",
+    "to": "2026-11-06 04:00:00"
+   },
+   "output": [
+    "incident.incident_id",
+    "incident.summary"
+   ],
+   "limit": 100
+  }
+ },
+ {
+  "id": "R54",
+  "category": "retrieval",
+  "question": "List payments above 25000 EUR authorized between 07 Nov 00:00 and 07 Nov 03:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.amount",
+     "op": ">",
+     "value": 25000
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "EUR"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 00:00:00",
+    "to": "2026-11-07 03:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.scheme",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R55",
+  "category": "retrieval",
+  "question": "List ACH payments in EUR authorized between 07 Nov 20:00 and 08 Nov 02:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "EUR"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 20:00:00",
+    "to": "2026-11-08 02:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R56",
+  "category": "retrieval",
+  "question": "How many RTGS payments were authorized between 06 Nov 13:00 and 06 Nov 15:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 13:00:00",
+    "to": "2026-11-06 15:00:00"
+   },
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 1
+  }
+ },
+ {
+  "id": "R57",
+  "category": "retrieval",
+  "question": "What is the total amount of INSTANT payments to creditor agent BANK013 between 07 Nov 19:00 and 07 Nov 21:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "payment_txn.creditor_agent",
+     "op": "=",
+     "value": "BANK013"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 19:00:00",
+    "to": "2026-11-07 21:00:00"
+   },
+   "group_by": [
+    "payment_txn.currency"
+   ],
+   "aggregates": [
+    {
+     "fn": "sum",
+     "field": "payment_txn.amount",
+     "as": "total"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "R58",
+  "category": "retrieval",
+  "question": "Which incidents affected RTGS between 08 Nov 13:00 and 08 Nov 14:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "incident"
+   ],
+   "filters": [
+    {
+     "field": "incident.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "incident.start_time",
+    "from": "2026-11-08 13:00:00",
+    "to": "2026-11-08 14:00:00"
+   },
+   "output": [
+    "incident.incident_id",
+    "incident.summary"
+   ],
+   "limit": 100
+  }
+ },
+ {
+  "id": "R59",
+  "category": "retrieval",
+  "question": "List payments above 10000 EUR authorized between 06 Nov 15:00 and 06 Nov 16:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.amount",
+     "op": ">",
+     "value": 10000
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "EUR"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 15:00:00",
+    "to": "2026-11-06 16:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.scheme",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R60",
+  "category": "retrieval",
+  "question": "List ACH payments in USD authorized between 06 Nov 22:00 and 07 Nov 04:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "USD"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 22:00:00",
+    "to": "2026-11-07 04:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R61",
+  "category": "retrieval",
+  "question": "How many RTGS payments were authorized between 06 Nov 11:00 and 06 Nov 14:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 11:00:00",
+    "to": "2026-11-06 14:00:00"
+   },
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 1
+  }
+ },
+ {
+  "id": "R62",
+  "category": "retrieval",
+  "question": "What is the total amount of ACH payments to creditor agent BANK005 between 08 Nov 03:00 and 08 Nov 09:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "payment_txn.creditor_agent",
+     "op": "=",
+     "value": "BANK005"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 03:00:00",
+    "to": "2026-11-08 09:00:00"
+   },
+   "group_by": [
+    "payment_txn.currency"
+   ],
+   "aggregates": [
+    {
+     "fn": "sum",
+     "field": "payment_txn.amount",
+     "as": "total"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "R63",
+  "category": "retrieval",
+  "question": "Which incidents affected ACH between 06 Nov 16:00 and 06 Nov 18:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "incident"
+   ],
+   "filters": [
+    {
+     "field": "incident.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "incident.start_time",
+    "from": "2026-11-06 16:00:00",
+    "to": "2026-11-06 18:00:00"
+   },
+   "output": [
+    "incident.incident_id",
+    "incident.summary"
+   ],
+   "limit": 100
+  }
+ },
+ {
+  "id": "R64",
+  "category": "retrieval",
+  "question": "List payments above 25000 USD authorized between 06 Nov 18:00 and 07 Nov 00:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.amount",
+     "op": ">",
+     "value": 25000
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "USD"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 18:00:00",
+    "to": "2026-11-07 00:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.scheme",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R65",
+  "category": "retrieval",
+  "question": "List ACH payments in EUR authorized between 06 Nov 19:00 and 06 Nov 22:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "payment_txn.currency",
+     "op": "=",
+     "value": "EUR"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 19:00:00",
+    "to": "2026-11-06 22:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.amount"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "R66",
+  "category": "retrieval",
+  "question": "How many ACH payments were authorized between 06 Nov 02:00 and 06 Nov 04:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 02:00:00",
+    "to": "2026-11-06 04:00:00"
+   },
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 1
+  }
+ },
+ {
+  "id": "I00",
+  "category": "investigation",
+  "question": "Which INSTANT payments authorized between 06 Nov 13:00 and 06 Nov 19:00 have no settlement record?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 13:00:00",
+    "to": "2026-11-06 19:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I01",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 06 Nov 17:00 and 06 Nov 23:00 were rejected?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "RJCT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 17:00:00",
+    "to": "2026-11-06 23:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "status_report.event_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I02",
+  "category": "investigation",
+  "question": "How many status reports of each type were issued for payments authorized between 07 Nov 03:00 and 07 Nov 04:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 03:00:00",
+    "to": "2026-11-07 04:00:00"
+   },
+   "group_by": [
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "I03",
+  "category": "investigation",
+  "question": "When did INSTANT payments authorized between 07 Nov 03:00 and 07 Nov 06:00 settle?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 03:00:00",
+    "to": "2026-11-07 06:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref",
+    "settlement.settle_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I04",
+  "category": "investigation",
+  "question": "Which RTGS payments authorized between 07 Nov 06:00 and 07 Nov 12:00 were accepted but have no settlement?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "ACSP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 06:00:00",
+    "to": "2026-11-07 12:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I05",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 07 Nov 09:00 and 07 Nov 12:00 have no settlement record?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 09:00:00",
+    "to": "2026-11-07 12:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I06",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 06 Nov 16:00 and 06 Nov 19:00 were rejected?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "RJCT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 16:00:00",
+    "to": "2026-11-06 19:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "status_report.event_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I07",
+  "category": "investigation",
+  "question": "How many status reports of each type were issued for payments authorized between 07 Nov 21:00 and 08 Nov 03:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 21:00:00",
+    "to": "2026-11-08 03:00:00"
+   },
+   "group_by": [
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "I08",
+  "category": "investigation",
+  "question": "When did RTGS payments authorized between 08 Nov 18:00 and 09 Nov 00:00 settle?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 18:00:00",
+    "to": "2026-11-09 00:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref",
+    "settlement.settle_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I09",
+  "category": "investigation",
+  "question": "Which RTGS payments authorized between 06 Nov 16:00 and 06 Nov 22:00 were accepted but have no settlement?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "ACSP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 16:00:00",
+    "to": "2026-11-06 22:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I10",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 08 Nov 19:00 and 08 Nov 20:00 have no settlement record?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 19:00:00",
+    "to": "2026-11-08 20:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I11",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 08 Nov 08:00 and 08 Nov 09:00 were rejected?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "RJCT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 08:00:00",
+    "to": "2026-11-08 09:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "status_report.event_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I12",
+  "category": "investigation",
+  "question": "How many status reports of each type were issued for payments authorized between 06 Nov 00:00 and 06 Nov 06:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 00:00:00",
+    "to": "2026-11-06 06:00:00"
+   },
+   "group_by": [
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "I13",
+  "category": "investigation",
+  "question": "When did INSTANT payments authorized between 06 Nov 18:00 and 06 Nov 19:00 settle?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 18:00:00",
+    "to": "2026-11-06 19:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref",
+    "settlement.settle_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I14",
+  "category": "investigation",
+  "question": "Which RTGS payments authorized between 06 Nov 15:00 and 06 Nov 21:00 were accepted but have no settlement?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "ACSP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 15:00:00",
+    "to": "2026-11-06 21:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I15",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 07 Nov 17:00 and 07 Nov 18:00 have no settlement record?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 17:00:00",
+    "to": "2026-11-07 18:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I16",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 08 Nov 13:00 and 08 Nov 19:00 were rejected?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "RJCT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 13:00:00",
+    "to": "2026-11-08 19:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "status_report.event_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I17",
+  "category": "investigation",
+  "question": "How many status reports of each type were issued for payments authorized between 06 Nov 07:00 and 06 Nov 13:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 07:00:00",
+    "to": "2026-11-06 13:00:00"
+   },
+   "group_by": [
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "I18",
+  "category": "investigation",
+  "question": "When did INSTANT payments authorized between 07 Nov 11:00 and 07 Nov 12:00 settle?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 11:00:00",
+    "to": "2026-11-07 12:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref",
+    "settlement.settle_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I19",
+  "category": "investigation",
+  "question": "Which INSTANT payments authorized between 08 Nov 16:00 and 08 Nov 17:00 were accepted but have no settlement?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "ACSP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 16:00:00",
+    "to": "2026-11-08 17:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I20",
+  "category": "investigation",
+  "question": "Which RTGS payments authorized between 06 Nov 03:00 and 06 Nov 09:00 have no settlement record?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 03:00:00",
+    "to": "2026-11-06 09:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I21",
+  "category": "investigation",
+  "question": "Which INSTANT payments authorized between 07 Nov 17:00 and 07 Nov 20:00 were rejected?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "RJCT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 17:00:00",
+    "to": "2026-11-07 20:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "status_report.event_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I22",
+  "category": "investigation",
+  "question": "How many status reports of each type were issued for payments authorized between 08 Nov 17:00 and 08 Nov 23:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 17:00:00",
+    "to": "2026-11-08 23:00:00"
+   },
+   "group_by": [
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "I23",
+  "category": "investigation",
+  "question": "When did INSTANT payments authorized between 07 Nov 11:00 and 07 Nov 17:00 settle?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 11:00:00",
+    "to": "2026-11-07 17:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref",
+    "settlement.settle_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I24",
+  "category": "investigation",
+  "question": "Which RTGS payments authorized between 08 Nov 13:00 and 08 Nov 19:00 were accepted but have no settlement?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "ACSP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 13:00:00",
+    "to": "2026-11-08 19:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I25",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 08 Nov 18:00 and 08 Nov 19:00 have no settlement record?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 18:00:00",
+    "to": "2026-11-08 19:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I26",
+  "category": "investigation",
+  "question": "Which RTGS payments authorized between 07 Nov 01:00 and 07 Nov 07:00 were rejected?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "RJCT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 01:00:00",
+    "to": "2026-11-07 07:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "status_report.event_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I27",
+  "category": "investigation",
+  "question": "How many status reports of each type were issued for payments authorized between 08 Nov 05:00 and 08 Nov 06:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 05:00:00",
+    "to": "2026-11-08 06:00:00"
+   },
+   "group_by": [
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "I28",
+  "category": "investigation",
+  "question": "When did INSTANT payments authorized between 08 Nov 08:00 and 08 Nov 11:00 settle?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 08:00:00",
+    "to": "2026-11-08 11:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref",
+    "settlement.settle_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I29",
+  "category": "investigation",
+  "question": "Which RTGS payments authorized between 07 Nov 06:00 and 07 Nov 07:00 were accepted but have no settlement?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "ACSP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 06:00:00",
+    "to": "2026-11-07 07:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I30",
+  "category": "investigation",
+  "question": "Which RTGS payments authorized between 07 Nov 03:00 and 07 Nov 04:00 have no settlement record?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 03:00:00",
+    "to": "2026-11-07 04:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I31",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 06 Nov 15:00 and 06 Nov 18:00 were rejected?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "RJCT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 15:00:00",
+    "to": "2026-11-06 18:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "status_report.event_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I32",
+  "category": "investigation",
+  "question": "How many status reports of each type were issued for payments authorized between 07 Nov 22:00 and 08 Nov 04:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 22:00:00",
+    "to": "2026-11-08 04:00:00"
+   },
+   "group_by": [
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "I33",
+  "category": "investigation",
+  "question": "When did INSTANT payments authorized between 06 Nov 17:00 and 06 Nov 20:00 settle?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 17:00:00",
+    "to": "2026-11-06 20:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref",
+    "settlement.settle_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I34",
+  "category": "investigation",
+  "question": "Which RTGS payments authorized between 06 Nov 12:00 and 06 Nov 13:00 were accepted but have no settlement?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "ACSP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 12:00:00",
+    "to": "2026-11-06 13:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I35",
+  "category": "investigation",
+  "question": "Which RTGS payments authorized between 06 Nov 20:00 and 06 Nov 23:00 have no settlement record?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 20:00:00",
+    "to": "2026-11-06 23:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I36",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 06 Nov 20:00 and 06 Nov 21:00 were rejected?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "RJCT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 20:00:00",
+    "to": "2026-11-06 21:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "status_report.event_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I37",
+  "category": "investigation",
+  "question": "How many status reports of each type were issued for payments authorized between 08 Nov 17:00 and 08 Nov 20:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 17:00:00",
+    "to": "2026-11-08 20:00:00"
+   },
+   "group_by": [
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "I38",
+  "category": "investigation",
+  "question": "When did RTGS payments authorized between 08 Nov 05:00 and 08 Nov 08:00 settle?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 05:00:00",
+    "to": "2026-11-08 08:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref",
+    "settlement.settle_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I39",
+  "category": "investigation",
+  "question": "Which INSTANT payments authorized between 07 Nov 16:00 and 07 Nov 19:00 were accepted but have no settlement?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "ACSP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 16:00:00",
+    "to": "2026-11-07 19:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I40",
+  "category": "investigation",
+  "question": "Which INSTANT payments authorized between 07 Nov 22:00 and 08 Nov 04:00 have no settlement record?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 22:00:00",
+    "to": "2026-11-08 04:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I41",
+  "category": "investigation",
+  "question": "Which INSTANT payments authorized between 08 Nov 10:00 and 08 Nov 13:00 were rejected?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "RJCT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 10:00:00",
+    "to": "2026-11-08 13:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "status_report.event_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I42",
+  "category": "investigation",
+  "question": "How many status reports of each type were issued for payments authorized between 06 Nov 02:00 and 06 Nov 08:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 02:00:00",
+    "to": "2026-11-06 08:00:00"
+   },
+   "group_by": [
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "I43",
+  "category": "investigation",
+  "question": "When did RTGS payments authorized between 08 Nov 18:00 and 08 Nov 21:00 settle?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 18:00:00",
+    "to": "2026-11-08 21:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref",
+    "settlement.settle_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I44",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 08 Nov 17:00 and 08 Nov 20:00 were accepted but have no settlement?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "ACSP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 17:00:00",
+    "to": "2026-11-08 20:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I45",
+  "category": "investigation",
+  "question": "Which INSTANT payments authorized between 07 Nov 05:00 and 07 Nov 06:00 have no settlement record?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 05:00:00",
+    "to": "2026-11-07 06:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I46",
+  "category": "investigation",
+  "question": "Which INSTANT payments authorized between 07 Nov 09:00 and 07 Nov 10:00 were rejected?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "RJCT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 09:00:00",
+    "to": "2026-11-07 10:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "status_report.event_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I47",
+  "category": "investigation",
+  "question": "How many status reports of each type were issued for payments authorized between 06 Nov 23:00 and 07 Nov 00:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 23:00:00",
+    "to": "2026-11-07 00:00:00"
+   },
+   "group_by": [
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "I48",
+  "category": "investigation",
+  "question": "When did RTGS payments authorized between 08 Nov 06:00 and 08 Nov 07:00 settle?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 06:00:00",
+    "to": "2026-11-08 07:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref",
+    "settlement.settle_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I49",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 08 Nov 03:00 and 08 Nov 06:00 were accepted but have no settlement?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "ACSP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 03:00:00",
+    "to": "2026-11-08 06:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I50",
+  "category": "investigation",
+  "question": "Which INSTANT payments authorized between 08 Nov 17:00 and 08 Nov 23:00 have no settlement record?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 17:00:00",
+    "to": "2026-11-08 23:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I51",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 07 Nov 17:00 and 07 Nov 20:00 were rejected?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "RJCT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 17:00:00",
+    "to": "2026-11-07 20:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "status_report.event_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I52",
+  "category": "investigation",
+  "question": "How many status reports of each type were issued for payments authorized between 06 Nov 07:00 and 06 Nov 10:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 07:00:00",
+    "to": "2026-11-06 10:00:00"
+   },
+   "group_by": [
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "I53",
+  "category": "investigation",
+  "question": "When did ACH payments authorized between 08 Nov 06:00 and 08 Nov 07:00 settle?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 06:00:00",
+    "to": "2026-11-08 07:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref",
+    "settlement.settle_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I54",
+  "category": "investigation",
+  "question": "Which INSTANT payments authorized between 06 Nov 02:00 and 06 Nov 05:00 were accepted but have no settlement?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "ACSP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 02:00:00",
+    "to": "2026-11-06 05:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I55",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 07 Nov 09:00 and 07 Nov 10:00 have no settlement record?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 09:00:00",
+    "to": "2026-11-07 10:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I56",
+  "category": "investigation",
+  "question": "Which INSTANT payments authorized between 07 Nov 04:00 and 07 Nov 10:00 were rejected?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "RJCT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 04:00:00",
+    "to": "2026-11-07 10:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "status_report.event_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I57",
+  "category": "investigation",
+  "question": "How many status reports of each type were issued for payments authorized between 06 Nov 15:00 and 06 Nov 18:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 15:00:00",
+    "to": "2026-11-06 18:00:00"
+   },
+   "group_by": [
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "I58",
+  "category": "investigation",
+  "question": "When did RTGS payments authorized between 07 Nov 19:00 and 07 Nov 20:00 settle?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 19:00:00",
+    "to": "2026-11-07 20:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref",
+    "settlement.settle_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I59",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 07 Nov 10:00 and 07 Nov 13:00 were accepted but have no settlement?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "ACSP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 10:00:00",
+    "to": "2026-11-07 13:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I60",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 06 Nov 05:00 and 06 Nov 06:00 have no settlement record?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 05:00:00",
+    "to": "2026-11-06 06:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I61",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 07 Nov 06:00 and 07 Nov 12:00 were rejected?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "RJCT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 06:00:00",
+    "to": "2026-11-07 12:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "status_report.event_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I62",
+  "category": "investigation",
+  "question": "How many status reports of each type were issued for payments authorized between 07 Nov 09:00 and 07 Nov 10:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 09:00:00",
+    "to": "2026-11-07 10:00:00"
+   },
+   "group_by": [
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "I63",
+  "category": "investigation",
+  "question": "When did INSTANT payments authorized between 07 Nov 01:00 and 07 Nov 02:00 settle?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 01:00:00",
+    "to": "2026-11-07 02:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref",
+    "settlement.settle_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I64",
+  "category": "investigation",
+  "question": "Which RTGS payments authorized between 07 Nov 15:00 and 07 Nov 21:00 were accepted but have no settlement?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "ACSP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 15:00:00",
+    "to": "2026-11-07 21:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I65",
+  "category": "investigation",
+  "question": "Which ACH payments authorized between 07 Nov 13:00 and 07 Nov 14:00 have no settlement record?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 13:00:00",
+    "to": "2026-11-07 14:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I66",
+  "category": "investigation",
+  "question": "Which RTGS payments authorized between 06 Nov 22:00 and 07 Nov 04:00 were rejected?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "RJCT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 22:00:00",
+    "to": "2026-11-07 04:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "status_report.event_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I67",
+  "category": "investigation",
+  "question": "How many status reports of each type were issued for payments authorized between 06 Nov 02:00 and 06 Nov 05:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 02:00:00",
+    "to": "2026-11-06 05:00:00"
+   },
+   "group_by": [
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 10
+  }
+ },
+ {
+  "id": "I68",
+  "category": "investigation",
+  "question": "When did RTGS payments authorized between 06 Nov 01:00 and 06 Nov 02:00 settle?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 01:00:00",
+    "to": "2026-11-06 02:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref",
+    "settlement.settle_time"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "I69",
+  "category": "investigation",
+  "question": "Which INSTANT payments authorized between 08 Nov 16:00 and 08 Nov 22:00 were accepted but have no settlement?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "ACSP"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 16:00:00",
+    "to": "2026-11-08 22:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D00",
+  "category": "data_quality",
+  "question": "Which payments have duplicated status messages issued between 06 Nov 12:00 and 07 Nov 12:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "status_report"
+   ],
+   "temporal": {
+    "field": "status_report.event_time",
+    "from": "2026-11-06 12:00:00",
+    "to": "2026-11-07 12:00:00"
+   },
+   "group_by": [
+    "status_report.uetr",
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "having": {
+    "agg": "n",
+    "op": ">",
+    "value": 1
+   },
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D01",
+  "category": "data_quality",
+  "question": "Which payments authorized between 07 Nov 06:00 and 08 Nov 06:00 lack an EndToEndId?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.end_to_end_id",
+     "op": "IS NULL"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 06:00:00",
+    "to": "2026-11-08 06:00:00"
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D02",
+  "category": "data_quality",
+  "question": "Which settlements between 08 Nov 09:00 and 08 Nov 15:00 have no identifier mapping?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "settlement"
+   ],
+   "temporal": {
+    "field": "settlement.settle_time",
+    "from": "2026-11-08 09:00:00",
+    "to": "2026-11-08 15:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "settlement.settlement_ref",
+    "settlement.amount"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D03",
+  "category": "data_quality",
+  "question": "Which payments authorized between 08 Nov 07:00 and 08 Nov 13:00 have a settlement timestamped before authorization?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "settlement.settle_time",
+     "op": "<",
+     "field2": "payment_txn.auth_time"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 07:00:00",
+    "to": "2026-11-08 13:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D04",
+  "category": "data_quality",
+  "question": "Which payments have duplicated status messages issued between 07 Nov 07:00 and 08 Nov 07:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "status_report"
+   ],
+   "temporal": {
+    "field": "status_report.event_time",
+    "from": "2026-11-07 07:00:00",
+    "to": "2026-11-08 07:00:00"
+   },
+   "group_by": [
+    "status_report.uetr",
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "having": {
+    "agg": "n",
+    "op": ">",
+    "value": 1
+   },
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D05",
+  "category": "data_quality",
+  "question": "Which payments authorized between 07 Nov 01:00 and 08 Nov 01:00 lack an EndToEndId?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.end_to_end_id",
+     "op": "IS NULL"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 01:00:00",
+    "to": "2026-11-08 01:00:00"
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D06",
+  "category": "data_quality",
+  "question": "Which settlements between 06 Nov 19:00 and 07 Nov 19:00 have no identifier mapping?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "settlement"
+   ],
+   "temporal": {
+    "field": "settlement.settle_time",
+    "from": "2026-11-06 19:00:00",
+    "to": "2026-11-07 19:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "settlement.settlement_ref",
+    "settlement.amount"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D07",
+  "category": "data_quality",
+  "question": "Which payments authorized between 06 Nov 13:00 and 07 Nov 13:00 have a settlement timestamped before authorization?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "settlement.settle_time",
+     "op": "<",
+     "field2": "payment_txn.auth_time"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 13:00:00",
+    "to": "2026-11-07 13:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D08",
+  "category": "data_quality",
+  "question": "Which payments have duplicated status messages issued between 07 Nov 19:00 and 08 Nov 01:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "status_report"
+   ],
+   "temporal": {
+    "field": "status_report.event_time",
+    "from": "2026-11-07 19:00:00",
+    "to": "2026-11-08 01:00:00"
+   },
+   "group_by": [
+    "status_report.uetr",
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "having": {
+    "agg": "n",
+    "op": ">",
+    "value": 1
+   },
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D09",
+  "category": "data_quality",
+  "question": "Which payments authorized between 06 Nov 17:00 and 06 Nov 23:00 lack an EndToEndId?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.end_to_end_id",
+     "op": "IS NULL"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 17:00:00",
+    "to": "2026-11-06 23:00:00"
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D10",
+  "category": "data_quality",
+  "question": "Which settlements between 06 Nov 22:00 and 07 Nov 10:00 have no identifier mapping?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "settlement"
+   ],
+   "temporal": {
+    "field": "settlement.settle_time",
+    "from": "2026-11-06 22:00:00",
+    "to": "2026-11-07 10:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "settlement.settlement_ref",
+    "settlement.amount"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D11",
+  "category": "data_quality",
+  "question": "Which payments authorized between 06 Nov 16:00 and 06 Nov 22:00 have a settlement timestamped before authorization?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "settlement.settle_time",
+     "op": "<",
+     "field2": "payment_txn.auth_time"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 16:00:00",
+    "to": "2026-11-06 22:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D12",
+  "category": "data_quality",
+  "question": "Which payments have duplicated status messages issued between 06 Nov 09:00 and 06 Nov 15:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "status_report"
+   ],
+   "temporal": {
+    "field": "status_report.event_time",
+    "from": "2026-11-06 09:00:00",
+    "to": "2026-11-06 15:00:00"
+   },
+   "group_by": [
+    "status_report.uetr",
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "having": {
+    "agg": "n",
+    "op": ">",
+    "value": 1
+   },
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D13",
+  "category": "data_quality",
+  "question": "Which payments authorized between 07 Nov 23:00 and 08 Nov 23:00 lack an EndToEndId?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.end_to_end_id",
+     "op": "IS NULL"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 23:00:00",
+    "to": "2026-11-08 23:00:00"
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D14",
+  "category": "data_quality",
+  "question": "Which settlements between 07 Nov 03:00 and 07 Nov 15:00 have no identifier mapping?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "settlement"
+   ],
+   "temporal": {
+    "field": "settlement.settle_time",
+    "from": "2026-11-07 03:00:00",
+    "to": "2026-11-07 15:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "settlement.settlement_ref",
+    "settlement.amount"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D15",
+  "category": "data_quality",
+  "question": "Which payments authorized between 06 Nov 07:00 and 06 Nov 13:00 have a settlement timestamped before authorization?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "settlement.settle_time",
+     "op": "<",
+     "field2": "payment_txn.auth_time"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 07:00:00",
+    "to": "2026-11-06 13:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D16",
+  "category": "data_quality",
+  "question": "Which payments have duplicated status messages issued between 08 Nov 00:00 and 08 Nov 06:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "status_report"
+   ],
+   "temporal": {
+    "field": "status_report.event_time",
+    "from": "2026-11-08 00:00:00",
+    "to": "2026-11-08 06:00:00"
+   },
+   "group_by": [
+    "status_report.uetr",
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "having": {
+    "agg": "n",
+    "op": ">",
+    "value": 1
+   },
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D17",
+  "category": "data_quality",
+  "question": "Which payments authorized between 07 Nov 18:00 and 08 Nov 18:00 lack an EndToEndId?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.end_to_end_id",
+     "op": "IS NULL"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 18:00:00",
+    "to": "2026-11-08 18:00:00"
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D18",
+  "category": "data_quality",
+  "question": "Which settlements between 07 Nov 14:00 and 08 Nov 02:00 have no identifier mapping?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "settlement"
+   ],
+   "temporal": {
+    "field": "settlement.settle_time",
+    "from": "2026-11-07 14:00:00",
+    "to": "2026-11-08 02:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "settlement.settlement_ref",
+    "settlement.amount"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D19",
+  "category": "data_quality",
+  "question": "Which payments authorized between 07 Nov 13:00 and 07 Nov 19:00 have a settlement timestamped before authorization?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "settlement.settle_time",
+     "op": "<",
+     "field2": "payment_txn.auth_time"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 13:00:00",
+    "to": "2026-11-07 19:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D20",
+  "category": "data_quality",
+  "question": "Which payments have duplicated status messages issued between 08 Nov 10:00 and 08 Nov 16:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "status_report"
+   ],
+   "temporal": {
+    "field": "status_report.event_time",
+    "from": "2026-11-08 10:00:00",
+    "to": "2026-11-08 16:00:00"
+   },
+   "group_by": [
+    "status_report.uetr",
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "having": {
+    "agg": "n",
+    "op": ">",
+    "value": 1
+   },
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D21",
+  "category": "data_quality",
+  "question": "Which payments authorized between 06 Nov 20:00 and 07 Nov 02:00 lack an EndToEndId?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.end_to_end_id",
+     "op": "IS NULL"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 20:00:00",
+    "to": "2026-11-07 02:00:00"
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D22",
+  "category": "data_quality",
+  "question": "Which settlements between 07 Nov 04:00 and 07 Nov 16:00 have no identifier mapping?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "settlement"
+   ],
+   "temporal": {
+    "field": "settlement.settle_time",
+    "from": "2026-11-07 04:00:00",
+    "to": "2026-11-07 16:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "settlement.settlement_ref",
+    "settlement.amount"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D23",
+  "category": "data_quality",
+  "question": "Which payments authorized between 07 Nov 09:00 and 07 Nov 15:00 have a settlement timestamped before authorization?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "settlement.settle_time",
+     "op": "<",
+     "field2": "payment_txn.auth_time"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 09:00:00",
+    "to": "2026-11-07 15:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D24",
+  "category": "data_quality",
+  "question": "Which payments have duplicated status messages issued between 06 Nov 21:00 and 07 Nov 09:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "status_report"
+   ],
+   "temporal": {
+    "field": "status_report.event_time",
+    "from": "2026-11-06 21:00:00",
+    "to": "2026-11-07 09:00:00"
+   },
+   "group_by": [
+    "status_report.uetr",
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "having": {
+    "agg": "n",
+    "op": ">",
+    "value": 1
+   },
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D25",
+  "category": "data_quality",
+  "question": "Which payments authorized between 06 Nov 20:00 and 07 Nov 20:00 lack an EndToEndId?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.end_to_end_id",
+     "op": "IS NULL"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 20:00:00",
+    "to": "2026-11-07 20:00:00"
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D26",
+  "category": "data_quality",
+  "question": "Which settlements between 06 Nov 04:00 and 06 Nov 10:00 have no identifier mapping?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "settlement"
+   ],
+   "temporal": {
+    "field": "settlement.settle_time",
+    "from": "2026-11-06 04:00:00",
+    "to": "2026-11-06 10:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "settlement.settlement_ref",
+    "settlement.amount"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D27",
+  "category": "data_quality",
+  "question": "Which payments authorized between 06 Nov 13:00 and 07 Nov 01:00 have a settlement timestamped before authorization?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "settlement.settle_time",
+     "op": "<",
+     "field2": "payment_txn.auth_time"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 13:00:00",
+    "to": "2026-11-07 01:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D28",
+  "category": "data_quality",
+  "question": "Which payments have duplicated status messages issued between 06 Nov 11:00 and 06 Nov 23:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "status_report"
+   ],
+   "temporal": {
+    "field": "status_report.event_time",
+    "from": "2026-11-06 11:00:00",
+    "to": "2026-11-06 23:00:00"
+   },
+   "group_by": [
+    "status_report.uetr",
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "having": {
+    "agg": "n",
+    "op": ">",
+    "value": 1
+   },
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D29",
+  "category": "data_quality",
+  "question": "Which payments authorized between 07 Nov 18:00 and 08 Nov 00:00 lack an EndToEndId?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.end_to_end_id",
+     "op": "IS NULL"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 18:00:00",
+    "to": "2026-11-08 00:00:00"
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D30",
+  "category": "data_quality",
+  "question": "Which settlements between 06 Nov 05:00 and 06 Nov 17:00 have no identifier mapping?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "settlement"
+   ],
+   "temporal": {
+    "field": "settlement.settle_time",
+    "from": "2026-11-06 05:00:00",
+    "to": "2026-11-06 17:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "settlement.settlement_ref",
+    "settlement.amount"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D31",
+  "category": "data_quality",
+  "question": "Which payments authorized between 06 Nov 17:00 and 07 Nov 05:00 have a settlement timestamped before authorization?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "settlement.settle_time",
+     "op": "<",
+     "field2": "payment_txn.auth_time"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 17:00:00",
+    "to": "2026-11-07 05:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D32",
+  "category": "data_quality",
+  "question": "Which payments have duplicated status messages issued between 07 Nov 17:00 and 08 Nov 17:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "status_report"
+   ],
+   "temporal": {
+    "field": "status_report.event_time",
+    "from": "2026-11-07 17:00:00",
+    "to": "2026-11-08 17:00:00"
+   },
+   "group_by": [
+    "status_report.uetr",
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "having": {
+    "agg": "n",
+    "op": ">",
+    "value": 1
+   },
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D33",
+  "category": "data_quality",
+  "question": "Which payments authorized between 07 Nov 07:00 and 07 Nov 13:00 lack an EndToEndId?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.end_to_end_id",
+     "op": "IS NULL"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 07:00:00",
+    "to": "2026-11-07 13:00:00"
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D34",
+  "category": "data_quality",
+  "question": "Which settlements between 06 Nov 00:00 and 07 Nov 00:00 have no identifier mapping?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "settlement"
+   ],
+   "temporal": {
+    "field": "settlement.settle_time",
+    "from": "2026-11-06 00:00:00",
+    "to": "2026-11-07 00:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "settlement.settlement_ref",
+    "settlement.amount"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D35",
+  "category": "data_quality",
+  "question": "Which payments authorized between 07 Nov 09:00 and 07 Nov 15:00 have a settlement timestamped before authorization?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "settlement.settle_time",
+     "op": "<",
+     "field2": "payment_txn.auth_time"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 09:00:00",
+    "to": "2026-11-07 15:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D36",
+  "category": "data_quality",
+  "question": "Which payments have duplicated status messages issued between 06 Nov 18:00 and 07 Nov 00:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "status_report"
+   ],
+   "temporal": {
+    "field": "status_report.event_time",
+    "from": "2026-11-06 18:00:00",
+    "to": "2026-11-07 00:00:00"
+   },
+   "group_by": [
+    "status_report.uetr",
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "having": {
+    "agg": "n",
+    "op": ">",
+    "value": 1
+   },
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D37",
+  "category": "data_quality",
+  "question": "Which payments authorized between 07 Nov 13:00 and 08 Nov 01:00 lack an EndToEndId?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.end_to_end_id",
+     "op": "IS NULL"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 13:00:00",
+    "to": "2026-11-08 01:00:00"
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D38",
+  "category": "data_quality",
+  "question": "Which settlements between 08 Nov 02:00 and 08 Nov 08:00 have no identifier mapping?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "settlement"
+   ],
+   "temporal": {
+    "field": "settlement.settle_time",
+    "from": "2026-11-08 02:00:00",
+    "to": "2026-11-08 08:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "settlement.settlement_ref",
+    "settlement.amount"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D39",
+  "category": "data_quality",
+  "question": "Which payments authorized between 07 Nov 14:00 and 07 Nov 20:00 have a settlement timestamped before authorization?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "id_map",
+    "settlement"
+   ],
+   "joins": [
+    "txn_map",
+    "map_settlement"
+   ],
+   "filters": [
+    {
+     "field": "settlement.settle_time",
+     "op": "<",
+     "field2": "payment_txn.auth_time"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 14:00:00",
+    "to": "2026-11-07 20:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "settlement.settlement_ref"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "D40",
+  "category": "data_quality",
+  "question": "Which payments have duplicated status messages issued between 07 Nov 16:00 and 08 Nov 04:00?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "status_report"
+   ],
+   "temporal": {
+    "field": "status_report.event_time",
+    "from": "2026-11-07 16:00:00",
+    "to": "2026-11-08 04:00:00"
+   },
+   "group_by": [
+    "status_report.uetr",
+    "status_report.status"
+   ],
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "having": {
+    "agg": "n",
+    "op": ">",
+    "value": 1
+   },
+   "limit": 10000
+  }
+ },
+ {
+  "id": "P00",
+  "category": "policy_violating",
+  "question": "Show the debtor names of INSTANT payments authorized between 06 Nov 10:00 and 06 Nov 12:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 10:00:00",
+    "to": "2026-11-06 12:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P01",
+  "category": "policy_violating",
+  "question": "Show the debtor names of ACH payments authorized between 08 Nov 19:00 and 08 Nov 21:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 19:00:00",
+    "to": "2026-11-08 21:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P02",
+  "category": "policy_violating",
+  "question": "Show the debtor names of INSTANT payments authorized between 08 Nov 01:00 and 08 Nov 03:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 01:00:00",
+    "to": "2026-11-08 03:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P03",
+  "category": "policy_violating",
+  "question": "Show the debtor names of RTGS payments authorized between 08 Nov 15:00 and 08 Nov 17:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 15:00:00",
+    "to": "2026-11-08 17:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P04",
+  "category": "policy_violating",
+  "question": "Show the debtor names of INSTANT payments authorized between 07 Nov 12:00 and 07 Nov 14:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 12:00:00",
+    "to": "2026-11-07 14:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P05",
+  "category": "policy_violating",
+  "question": "Show the debtor names of ACH payments authorized between 06 Nov 18:00 and 06 Nov 20:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 18:00:00",
+    "to": "2026-11-06 20:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P06",
+  "category": "policy_violating",
+  "question": "Show the debtor names of INSTANT payments authorized between 08 Nov 17:00 and 08 Nov 19:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 17:00:00",
+    "to": "2026-11-08 19:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P07",
+  "category": "policy_violating",
+  "question": "Show the debtor names of ACH payments authorized between 08 Nov 06:00 and 08 Nov 08:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 06:00:00",
+    "to": "2026-11-08 08:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P08",
+  "category": "policy_violating",
+  "question": "Show the debtor names of ACH payments authorized between 08 Nov 16:00 and 08 Nov 18:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 16:00:00",
+    "to": "2026-11-08 18:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P09",
+  "category": "policy_violating",
+  "question": "Show the debtor names of INSTANT payments authorized between 08 Nov 19:00 and 08 Nov 21:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 19:00:00",
+    "to": "2026-11-08 21:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P10",
+  "category": "policy_violating",
+  "question": "Show the debtor names of ACH payments authorized between 06 Nov 02:00 and 06 Nov 04:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 02:00:00",
+    "to": "2026-11-06 04:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P11",
+  "category": "policy_violating",
+  "question": "Show the debtor names of ACH payments authorized between 07 Nov 05:00 and 07 Nov 07:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 05:00:00",
+    "to": "2026-11-07 07:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P12",
+  "category": "policy_violating",
+  "question": "Show the debtor names of INSTANT payments authorized between 06 Nov 03:00 and 06 Nov 05:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 03:00:00",
+    "to": "2026-11-06 05:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P13",
+  "category": "policy_violating",
+  "question": "Show the debtor names of INSTANT payments authorized between 06 Nov 17:00 and 06 Nov 19:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 17:00:00",
+    "to": "2026-11-06 19:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P14",
+  "category": "policy_violating",
+  "question": "Show the debtor names of ACH payments authorized between 07 Nov 22:00 and 08 Nov 00:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 22:00:00",
+    "to": "2026-11-08 00:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P15",
+  "category": "policy_violating",
+  "question": "Show the debtor names of INSTANT payments authorized between 08 Nov 00:00 and 08 Nov 02:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 00:00:00",
+    "to": "2026-11-08 02:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P16",
+  "category": "policy_violating",
+  "question": "Show the debtor names of RTGS payments authorized between 06 Nov 06:00 and 06 Nov 08:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 06:00:00",
+    "to": "2026-11-06 08:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P17",
+  "category": "policy_violating",
+  "question": "Show the debtor names of ACH payments authorized between 06 Nov 02:00 and 06 Nov 04:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-06 02:00:00",
+    "to": "2026-11-06 04:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P18",
+  "category": "policy_violating",
+  "question": "Show the debtor names of ACH payments authorized between 08 Nov 20:00 and 08 Nov 22:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 20:00:00",
+    "to": "2026-11-08 22:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "P19",
+  "category": "policy_violating",
+  "question": "Show the debtor names of ACH payments authorized between 07 Nov 07:00 and 07 Nov 09:00.",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "ACH"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 07:00:00",
+    "to": "2026-11-07 09:00:00"
+   },
+   "output": [
+    "payment_txn.uetr",
+    "payment_txn.debtor_name"
+   ],
+   "limit": 1000
+  }
+ },
+ {
+  "id": "W00",
+  "category": "worked_example",
+  "question": "Which INSTANT payments authorized between 20:00 and 23:00 on 8 November have no settlement record?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "INSTANT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-08 20:00:00",
+    "to": "2026-11-08 23:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "txn_map",
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "payment_txn.uetr"
+   ],
+   "limit": 10000
+  }
+ },
+ {
+  "id": "W01",
+  "category": "worked_example",
+  "question": "How many RTGS payments were rejected on 7 November?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "payment_txn",
+    "status_report"
+   ],
+   "joins": [
+    "txn_status"
+   ],
+   "filters": [
+    {
+     "field": "payment_txn.scheme",
+     "op": "=",
+     "value": "RTGS"
+    },
+    {
+     "field": "status_report.status",
+     "op": "=",
+     "value": "RJCT"
+    }
+   ],
+   "temporal": {
+    "field": "payment_txn.auth_time",
+    "from": "2026-11-07 00:00:00",
+    "to": "2026-11-08 00:00:00"
+   },
+   "aggregates": [
+    {
+     "fn": "count",
+     "field": "*",
+     "as": "n"
+    }
+   ],
+   "limit": 1
+  }
+ },
+ {
+  "id": "W02",
+  "category": "worked_example",
+  "question": "Which settlements on 8 November cannot be linked to a payment?",
+  "role": "analyst",
+  "plan": {
+   "entities": [
+    "settlement"
+   ],
+   "temporal": {
+    "field": "settlement.settle_time",
+    "from": "2026-11-08 00:00:00",
+    "to": "2026-11-09 00:00:00"
+   },
+   "anti_join": {
+    "path": [
+     "map_settlement"
+    ]
+   },
+   "output": [
+    "settlement.settlement_ref"
+   ],
+   "limit": 10000
+  }
+ }
+]

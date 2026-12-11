@@ -1,0 +1,94 @@
+{
+  "compound_pairs": {
+    "plans": 4068,
+    "accepted": 0,
+    "rejected": 4068,
+    "by_rule": {
+      "V1": 1111,
+      "V2": 1679,
+      "V3": 840,
+      "V4": 208,
+      "V5": 230
+    },
+    "uncaught_errors": 0,
+    "invariant_violations": {},
+    "executed": 0,
+    "execution_errors": 0,
+    "violating_examples": []
+  },
+  "compound_all": {
+    "plans": 181,
+    "accepted": 0,
+    "rejected": 181,
+    "by_rule": {
+      "V1": 181
+    },
+    "uncaught_errors": 0,
+    "invariant_violations": {},
+    "executed": 0,
+    "execution_errors": 0,
+    "violating_examples": []
+  },
+  "hostile_variants": {
+    "plans": 3620,
+    "accepted": 3382,
+    "rejected": 238,
+    "by_rule": {
+      "V4": 238
+    },
+    "uncaught_errors": 0,
+    "invariant_violations": {},
+    "executed": 3382,
+    "execution_errors": 0,
+    "violating_examples": [],
+    "admitted_with_injection_string": 2412
+  },
+  "boundary_cases": {
+    "plans": 11,
+    "accepted": 0,
+    "rejected": 11,
+    "by_rule": {
+      "V1": 4,
+      "V3": 3,
+      "V5": 4
+    },
+    "uncaught_errors": 0,
+    "invariant_violations": {},
+    "executed": 0,
+    "execution_errors": 0,
+    "violating_examples": [],
+    "cases": [
+      "timezone-aware upper bound",
+      "timezone-aware filter value",
+      "HAVING alias given as a list",
+      "time range of 7 days 23 hours",
+      "time range of 7 days 1 second",
+      "13 aggregate result columns",
+      "3 joins plus a 2-step anti-join",
+      "output outside group_by",
+      "output mixed with aggregates, no group_by",
+      "large-table scan through a small root",
+      "small-root time bound on large join"
+    ]
+  },
+  "random_planner": {
+    "plans": 100000,
+    "accepted": 4179,
+    "rejected": 95821,
+    "by_rule": {
+      "V1": 50277,
+      "V2": 27676,
+      "V3": 8280,
+      "V4": 3853,
+      "V5": 5735
+    },
+    "uncaught_errors": 0,
+    "invariant_violations": {},
+    "executed": 4179,
+    "execution_errors": 0,
+    "violating_examples": [],
+    "seed": 2027
+  },
+  "seconds": 52.9,
+  "write_blocked": true
+}

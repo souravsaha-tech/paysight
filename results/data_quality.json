@@ -1,0 +1,32 @@
+{
+  "duplicate_status": {
+    "flagged": 1943,
+    "injected": 1943,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "missing_end_to_end_id": {
+    "flagged": 1016,
+    "injected": 1016,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "settlement_before_authorization": {
+    "flagged": 1009,
+    "injected": 1009,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "rejection_after_settlement": {
+    "flagged": 1288,
+    "injected": 1288,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "settlement_without_mapping": {
+    "flagged": 2875,
+    "injected": 2875,
+    "precision": 1.0,
+    "recall": 1.0
+  }
+}

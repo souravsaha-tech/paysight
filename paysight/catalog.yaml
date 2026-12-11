@@ -1,0 +1,87 @@
+# Semantic catalog for the PaySight prototype.
+# Five entities, four approved relationships, business definitions, roles and limits.
+entities:
+  payment_txn:
+    description: Authorized payment instructions (pacs.008-style), one row per payment.
+    large: true
+    event_time: auth_time
+    columns:
+      uetr: {type: text, description: Unique end-to-end transaction reference}
+      end_to_end_id: {type: text, description: EndToEndId assigned by the debtor}
+      scheme: {type: text, description: "Payment scheme: INSTANT, RTGS or ACH"}
+      amount: {type: decimal}
+      currency: {type: text}
+      creditor_agent: {type: text, description: BIC-like identifier of the creditor agent}
+      debtor_name: {type: text, sensitivity: personal}
+      auth_time: {type: timestamp, kind: event_time}
+      ingest_time: {type: timestamp, kind: ingestion_time}
+  status_report:
+    description: Payment status reports (pacs.002-style); status is ACSP, ACSC or RJCT.
+    large: true
+    event_time: event_time
+    columns:
+      uetr: {type: text}
+      status: {type: text}
+      event_time: {type: timestamp, kind: event_time}
+      ingest_time: {type: timestamp, kind: ingestion_time}
+  id_map:
+    description: Identifier registry linking a payment (UETR) to its settlement reference.
+    large: true
+    columns:
+      uetr: {type: text}
+      settlement_ref: {type: text}
+      ingest_time: {type: timestamp, kind: ingestion_time}
+  settlement:
+    description: Settlement records (camt.054-style notifications).
+    large: true
+    event_time: settle_time
+    columns:
+      settlement_ref: {type: text}
+      amount: {type: decimal}
+      currency: {type: text}
+      creditor_agent: {type: text}
+      settle_time: {type: timestamp, kind: event_time}
+      ingest_time: {type: timestamp, kind: ingestion_time}
+  incident:
+    description: Operational incidents affecting a payment scheme.
+    large: false
+    event_time: start_time
+    columns:
+      incident_id: {type: text}
+      scheme: {type: text}
+      start_time: {type: timestamp, kind: event_time}
+      end_time: {type: timestamp, kind: event_time}
+      summary: {type: text}
+
+relationships:
+  txn_status: {from: payment_txn.uetr, to: status_report.uetr}
+  txn_map: {from: payment_txn.uetr, to: id_map.uetr}
+  map_settlement: {from: id_map.settlement_ref, to: settlement.settlement_ref}
+  txn_incident: {from: payment_txn.scheme, to: incident.scheme}
+
+definitions:
+  authorized: A payment_txn row exists; its event time is auth_time.
+  accepted: A status_report row with status ACSP.
+  settled: A settlement row reachable through txn_map then map_settlement; event time settle_time.
+  rejected: A status_report row with status RJCT.
+  pending: Authorized, not rejected, and not yet settled.
+
+processing_windows:   # expected settlement window per scheme (seconds)
+  INSTANT: 300
+  RTGS: 7200
+  ACH: 86400
+
+roles:
+  analyst:
+    personal_data: false
+  investigator:
+    personal_data: true
+  ach_operations:
+    personal_data: false
+    row_filter: {field: payment_txn.scheme, op: "=", value: ACH}
+
+limits:
+  max_joins: 3
+  max_output_columns: 12
+  max_row_limit: 10000
+  max_time_range_days: 7

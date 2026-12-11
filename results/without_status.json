@@ -1,0 +1,26 @@
+{
+  "healthy": {
+    "watermark": {
+      "macro_f1_mean": 0.6971949057376191,
+      "false_exceptions_mean": 146.33333333333334,
+      "missed_exceptions_mean": 434.3333333333333
+    },
+    "no_watermark": {
+      "macro_f1_mean": 0.6472898929024787,
+      "false_exceptions_mean": 162,
+      "missed_exceptions_mean": 404.6666666666667
+    }
+  },
+  "outage": {
+    "watermark": {
+      "macro_f1_mean": 0.958918567984023,
+      "false_exceptions_mean": 151.66666666666666,
+      "missed_exceptions_mean": 1454
+    },
+    "no_watermark": {
+      "macro_f1_mean": 0.5225047973837927,
+      "false_exceptions_mean": 25455.333333333332,
+      "missed_exceptions_mean": 402
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "healthy": {
+    "unmatched": 4844,
+    "agree": 4844
+  },
+  "outage": {
+    "unmatched": 9973,
+    "agree": 9973
+  }
+}

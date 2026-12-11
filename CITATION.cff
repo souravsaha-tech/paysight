@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper."
+title: "PaySight: reference implementation and benchmark"
+authors:
+  - name: "Anonymous (under review)"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "PaySight: Model-Agnostic Governance for LLM Query Planning over High-Volume Banking Payment Data"
+  authors:
+    - name: "Anonymous (under review)"
+  conference:
+    name: "IEEE 6th International Conference on Computing and Machine Intelligence (ICMI 2027)"
+  year: 2027

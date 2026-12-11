@@ -1,0 +1,1730 @@
+{
+  "n_payments": 1000000,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "runs": {
+    "healthy_seed1": {
+      "algorithm1": {
+        "unmatched": 25249,
+        "macro_f1": 0.9723743426071688,
+        "false_exceptions": 0,
+        "missed_exceptions": 302,
+        "abstentions": 518,
+        "true_not_exception": 2875,
+        "true_mapping_defects": 2715,
+        "true_in_transit": 160,
+        "per_class": {
+          "BusinessException": {
+            "support": 22374,
+            "precision": 1.0,
+            "recall": 0.986502190042013,
+            "f1": 0.9932052378166764
+          },
+          "DelayedIngestion": {
+            "support": 160,
+            "precision": 0.9570552147239264,
+            "recall": 0.975,
+            "f1": 0.9659442724458206
+          },
+          "DataQualityDefect": {
+            "support": 2715,
+            "precision": 1.0,
+            "recall": 0.9193370165745857,
+            "f1": 0.9579735175590097
+          }
+        }
+      },
+      "naive": {
+        "unmatched": 25249,
+        "macro_f1": 0.3132100035697037,
+        "false_exceptions": 2875,
+        "missed_exceptions": 0,
+        "abstentions": 0,
+        "true_not_exception": 2875,
+        "true_mapping_defects": 2715,
+        "true_in_transit": 160,
+        "per_class": {
+          "BusinessException": {
+            "support": 22374,
+            "precision": 0.8861341043209632,
+            "recall": 1.0,
+            "f1": 0.9396300107091111
+          },
+          "DelayedIngestion": {
+            "support": 160,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DataQualityDefect": {
+            "support": 2715,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "grace_1h": {
+        "unmatched": 25249,
+        "macro_f1": 0.31101984362209617,
+        "false_exceptions": 2825,
+        "missed_exceptions": 337,
+        "abstentions": 387,
+        "true_not_exception": 2875,
+        "true_mapping_defects": 2715,
+        "true_in_transit": 160,
+        "per_class": {
+          "BusinessException": {
+            "support": 22374,
+            "precision": 0.8863727777330866,
+            "recall": 0.9849378743184053,
+            "f1": 0.9330595308662885
+          },
+          "DelayedIngestion": {
+            "support": 160,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DataQualityDefect": {
+            "support": 2715,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "no_watermark": {
+        "unmatched": 25249,
+        "macro_f1": 0.9784806444260671,
+        "false_exceptions": 1,
+        "missed_exceptions": 295,
+        "abstentions": 518,
+        "true_not_exception": 2875,
+        "true_mapping_defects": 2715,
+        "true_in_transit": 160,
+        "per_class": {
+          "BusinessException": {
+            "support": 22374,
+            "precision": 0.9999547101449275,
+            "recall": 0.9868150531867346,
+            "f1": 0.9933414315922077
+          },
+          "DelayedIngestion": {
+            "support": 160,
+            "precision": 1.0,
+            "recall": 0.96875,
+            "f1": 0.9841269841269841
+          },
+          "DataQualityDefect": {
+            "support": 2715,
+            "precision": 1.0,
+            "recall": 0.9193370165745857,
+            "f1": 0.9579735175590097
+          }
+        }
+      },
+      "no_status": {
+        "unmatched": 25249,
+        "macro_f1": 0.6881453561184944,
+        "false_exceptions": 147,
+        "missed_exceptions": 447,
+        "abstentions": 630,
+        "true_not_exception": 2875,
+        "true_mapping_defects": 2715,
+        "true_in_transit": 160,
+        "per_class": {
+          "BusinessException": {
+            "support": 22374,
+            "precision": 0.9933405816798043,
+            "recall": 0.9800214534727809,
+            "f1": 0.9866360691144709
+          },
+          "DelayedIngestion": {
+            "support": 160,
+            "precision": 0.2857142857142857,
+            "recall": 0.075,
+            "f1": 0.11881188118811879
+          },
+          "DataQualityDefect": {
+            "support": 2715,
+            "precision": 0.9996004794246903,
+            "recall": 0.9215469613259668,
+            "f1": 0.9589881180528937
+          }
+        }
+      },
+      "no_secondary": {
+        "unmatched": 25249,
+        "macro_f1": 0.36646224352048934,
+        "false_exceptions": 6,
+        "missed_exceptions": 226,
+        "abstentions": 253,
+        "true_not_exception": 2875,
+        "true_mapping_defects": 2715,
+        "true_in_transit": 160,
+        "per_class": {
+          "BusinessException": {
+            "support": 22374,
+            "precision": 0.9997291685474406,
+            "recall": 0.98989898989899,
+            "f1": 0.9947897951850522
+          },
+          "DelayedIngestion": {
+            "support": 160,
+            "precision": 0.05524278676988036,
+            "recall": 0.98125,
+            "f1": 0.10459693537641572
+          },
+          "DataQualityDefect": {
+            "support": 2715,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "match_first": {
+        "unmatched": 25249,
+        "macro_f1": 0.9701485170260625,
+        "false_exceptions": 0,
+        "missed_exceptions": 639,
+        "abstentions": 848,
+        "true_not_exception": 2875,
+        "true_mapping_defects": 2715,
+        "true_in_transit": 160,
+        "per_class": {
+          "BusinessException": {
+            "support": 22374,
+            "precision": 1.0,
+            "recall": 0.9714400643604183,
+            "f1": 0.9855131605794736
+          },
+          "DelayedIngestion": {
+            "support": 160,
+            "precision": 0.9570552147239264,
+            "recall": 0.975,
+            "f1": 0.9659442724458206
+          },
+          "DataQualityDefect": {
+            "support": 2715,
+            "precision": 0.9996004794246903,
+            "recall": 0.9215469613259668,
+            "f1": 0.9589881180528937
+          }
+        }
+      },
+      "watermark": "2026-11-08 23:54:42.439628",
+      "snapshot": "2026-11-09 00:00:00",
+      "ambiguous_matches": 300,
+      "deferred_by_class": {
+        "BusinessException": 295,
+        "DelayedIngestion": 4,
+        "DataQualityDefect": 219
+      },
+      "unique_matches": 2496
+    },
+    "healthy_seed2": {
+      "algorithm1": {
+        "unmatched": 24981,
+        "macro_f1": 0.9685697815446584,
+        "false_exceptions": 0,
+        "missed_exceptions": 304,
+        "abstentions": 545,
+        "true_not_exception": 2777,
+        "true_mapping_defects": 2608,
+        "true_in_transit": 169,
+        "per_class": {
+          "BusinessException": {
+            "support": 22204,
+            "precision": 1.0,
+            "recall": 0.9863087731940191,
+            "f1": 0.9931072011608923
+          },
+          "DelayedIngestion": {
+            "support": 169,
+            "precision": 0.9482758620689655,
+            "recall": 0.9763313609467456,
+            "f1": 0.9620991253644314
+          },
+          "DataQualityDefect": {
+            "support": 2608,
+            "precision": 1.0,
+            "recall": 0.9056748466257669,
+            "f1": 0.9505030181086519
+          }
+        }
+      },
+      "naive": {
+        "unmatched": 24981,
+        "macro_f1": 0.31371551693687966,
+        "false_exceptions": 2777,
+        "missed_exceptions": 0,
+        "abstentions": 0,
+        "true_not_exception": 2777,
+        "true_mapping_defects": 2608,
+        "true_in_transit": 169,
+        "per_class": {
+          "BusinessException": {
+            "support": 22204,
+            "precision": 0.8888355149913935,
+            "recall": 1.0,
+            "f1": 0.941146550810639
+          },
+          "DelayedIngestion": {
+            "support": 169,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DataQualityDefect": {
+            "support": 2608,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "grace_1h": {
+        "unmatched": 24981,
+        "macro_f1": 0.31171883345796386,
+        "false_exceptions": 2716,
+        "missed_exceptions": 319,
+        "abstentions": 380,
+        "true_not_exception": 2777,
+        "true_mapping_defects": 2608,
+        "true_in_transit": 169,
+        "per_class": {
+          "BusinessException": {
+            "support": 22204,
+            "precision": 0.8895979838217959,
+            "recall": 0.9856332192397766,
+            "f1": 0.9351565003738916
+          },
+          "DelayedIngestion": {
+            "support": 169,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DataQualityDefect": {
+            "support": 2608,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "no_watermark": {
+        "unmatched": 24981,
+        "macro_f1": 0.9742839881153031,
+        "false_exceptions": 1,
+        "missed_exceptions": 297,
+        "abstentions": 545,
+        "true_not_exception": 2777,
+        "true_mapping_defects": 2608,
+        "true_in_transit": 169,
+        "per_class": {
+          "BusinessException": {
+            "support": 22204,
+            "precision": 0.9999543545736718,
+            "recall": 0.9866240317059989,
+            "f1": 0.9932444686253175
+          },
+          "DelayedIngestion": {
+            "support": 169,
+            "precision": 0.9879518072289156,
+            "recall": 0.9704142011834319,
+            "f1": 0.9791044776119403
+          },
+          "DataQualityDefect": {
+            "support": 2608,
+            "precision": 1.0,
+            "recall": 0.9056748466257669,
+            "f1": 0.9505030181086519
+          }
+        }
+      },
+      "no_status": {
+        "unmatched": 24981,
+        "macro_f1": 0.6981797369156383,
+        "false_exceptions": 150,
+        "missed_exceptions": 460,
+        "abstentions": 672,
+        "true_not_exception": 2777,
+        "true_mapping_defects": 2608,
+        "true_in_transit": 169,
+        "per_class": {
+          "BusinessException": {
+            "support": 22204,
+            "precision": 0.9931488078925733,
+            "recall": 0.9792830120698973,
+            "f1": 0.9861671731144269
+          },
+          "DelayedIngestion": {
+            "support": 169,
+            "precision": 0.3617021276595745,
+            "recall": 0.10059171597633136,
+            "f1": 0.15740740740740738
+          },
+          "DataQualityDefect": {
+            "support": 2608,
+            "precision": 0.9991554054054054,
+            "recall": 0.9072085889570553,
+            "f1": 0.9509646302250805
+          }
+        }
+      },
+      "no_secondary": {
+        "unmatched": 24981,
+        "macro_f1": 0.3702169631417183,
+        "false_exceptions": 4,
+        "missed_exceptions": 218,
+        "abstentions": 238,
+        "true_not_exception": 2777,
+        "true_mapping_defects": 2608,
+        "true_in_transit": 169,
+        "per_class": {
+          "BusinessException": {
+            "support": 22204,
+            "precision": 0.9998180991359709,
+            "recall": 0.9901819491983427,
+            "f1": 0.9949766936688238
+          },
+          "DelayedIngestion": {
+            "support": 169,
+            "precision": 0.061387577188521614,
+            "recall": 1.0,
+            "f1": 0.11567419575633127
+          },
+          "DataQualityDefect": {
+            "support": 2608,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "match_first": {
+        "unmatched": 24981,
+        "macro_f1": 0.9661161548275553,
+        "false_exceptions": 0,
+        "missed_exceptions": 644,
+        "abstentions": 879,
+        "true_not_exception": 2777,
+        "true_mapping_defects": 2608,
+        "true_in_transit": 169,
+        "per_class": {
+          "BusinessException": {
+            "support": 22204,
+            "precision": 1.0,
+            "recall": 0.9709962168978562,
+            "f1": 0.9852847088931542
+          },
+          "DelayedIngestion": {
+            "support": 169,
+            "precision": 0.9482758620689655,
+            "recall": 0.9763313609467456,
+            "f1": 0.9620991253644314
+          },
+          "DataQualityDefect": {
+            "support": 2608,
+            "precision": 0.9991554054054054,
+            "recall": 0.9072085889570553,
+            "f1": 0.9509646302250805
+          }
+        }
+      },
+      "watermark": "2026-11-08 23:54:35.046267",
+      "snapshot": "2026-11-09 00:00:00",
+      "ambiguous_matches": 338,
+      "deferred_by_class": {
+        "BusinessException": 297,
+        "DelayedIngestion": 4,
+        "DataQualityDefect": 244
+      },
+      "unique_matches": 2362
+    },
+    "healthy_seed3": {
+      "algorithm1": {
+        "unmatched": 25173,
+        "macro_f1": 0.9741309090479353,
+        "false_exceptions": 0,
+        "missed_exceptions": 296,
+        "abstentions": 533,
+        "true_not_exception": 2887,
+        "true_mapping_defects": 2727,
+        "true_in_transit": 160,
+        "per_class": {
+          "BusinessException": {
+            "support": 22286,
+            "precision": 1.0,
+            "recall": 0.9867181189984744,
+            "f1": 0.9933146625711446
+          },
+          "DelayedIngestion": {
+            "support": 160,
+            "precision": 0.9634146341463414,
+            "recall": 0.9875,
+            "f1": 0.9753086419753086
+          },
+          "DataQualityDefect": {
+            "support": 2727,
+            "precision": 1.0,
+            "recall": 0.9116244957829116,
+            "f1": 0.9537694225973528
+          }
+        }
+      },
+      "naive": {
+        "unmatched": 25173,
+        "macro_f1": 0.31305618182712097,
+        "false_exceptions": 2887,
+        "missed_exceptions": 0,
+        "abstentions": 0,
+        "true_not_exception": 2887,
+        "true_mapping_defects": 2727,
+        "true_in_transit": 160,
+        "per_class": {
+          "BusinessException": {
+            "support": 22286,
+            "precision": 0.8853136296825964,
+            "recall": 1.0,
+            "f1": 0.9391685454813629
+          },
+          "DelayedIngestion": {
+            "support": 160,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DataQualityDefect": {
+            "support": 2727,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "grace_1h": {
+        "unmatched": 25173,
+        "macro_f1": 0.31100061622149977,
+        "false_exceptions": 2821,
+        "missed_exceptions": 332,
+        "abstentions": 398,
+        "true_not_exception": 2887,
+        "true_mapping_defects": 2727,
+        "true_in_transit": 160,
+        "per_class": {
+          "BusinessException": {
+            "support": 22286,
+            "precision": 0.8861352169525731,
+            "recall": 0.9851027550928835,
+            "f1": 0.9330018486644993
+          },
+          "DelayedIngestion": {
+            "support": 160,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DataQualityDefect": {
+            "support": 2727,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "no_watermark": {
+        "unmatched": 25173,
+        "macro_f1": 0.9771008676977427,
+        "false_exceptions": 2,
+        "missed_exceptions": 290,
+        "abstentions": 534,
+        "true_not_exception": 2887,
+        "true_mapping_defects": 2727,
+        "true_in_transit": 160,
+        "per_class": {
+          "BusinessException": {
+            "support": 22286,
+            "precision": 0.9999090826438767,
+            "recall": 0.9869873463160729,
+            "f1": 0.9934061963688917
+          },
+          "DelayedIngestion": {
+            "support": 160,
+            "precision": 1.0,
+            "recall": 0.96875,
+            "f1": 0.9841269841269841
+          },
+          "DataQualityDefect": {
+            "support": 2727,
+            "precision": 1.0,
+            "recall": 0.9116244957829116,
+            "f1": 0.9537694225973528
+          }
+        }
+      },
+      "no_status": {
+        "unmatched": 25173,
+        "macro_f1": 0.7052596241787246,
+        "false_exceptions": 142,
+        "missed_exceptions": 396,
+        "abstentions": 603,
+        "true_not_exception": 2887,
+        "true_mapping_defects": 2727,
+        "true_in_transit": 160,
+        "per_class": {
+          "BusinessException": {
+            "support": 22286,
+            "precision": 0.9935548293391431,
+            "recall": 0.9822309970384995,
+            "f1": 0.9878604630172841
+          },
+          "DelayedIngestion": {
+            "support": 160,
+            "precision": 0.3829787234042553,
+            "recall": 0.1125,
+            "f1": 0.17391304347826086
+          },
+          "DataQualityDefect": {
+            "support": 2727,
+            "precision": 0.9991971095945403,
+            "recall": 0.9127246057939127,
+            "f1": 0.9540053660406287
+          }
+        }
+      },
+      "no_secondary": {
+        "unmatched": 25173,
+        "macro_f1": 0.36645969778443305,
+        "false_exceptions": 3,
+        "missed_exceptions": 224,
+        "abstentions": 244,
+        "true_not_exception": 2887,
+        "true_mapping_defects": 2727,
+        "true_in_transit": 160,
+        "per_class": {
+          "BusinessException": {
+            "support": 22286,
+            "precision": 0.9998640380693405,
+            "recall": 0.9899488468096563,
+            "f1": 0.9948817388559447
+          },
+          "DelayedIngestion": {
+            "support": 160,
+            "precision": 0.055167597765363126,
+            "recall": 0.9875,
+            "f1": 0.10449735449735448
+          },
+          "DataQualityDefect": {
+            "support": 2727,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "match_first": {
+        "unmatched": 25173,
+        "macro_f1": 0.9719664764415515,
+        "false_exceptions": 0,
+        "missed_exceptions": 590,
+        "abstentions": 822,
+        "true_not_exception": 2887,
+        "true_mapping_defects": 2727,
+        "true_in_transit": 160,
+        "per_class": {
+          "BusinessException": {
+            "support": 22286,
+            "precision": 1.0,
+            "recall": 0.9735259804361482,
+            "f1": 0.9865854213087172
+          },
+          "DelayedIngestion": {
+            "support": 160,
+            "precision": 0.9634146341463414,
+            "recall": 0.9875,
+            "f1": 0.9753086419753086
+          },
+          "DataQualityDefect": {
+            "support": 2727,
+            "precision": 0.9991971095945403,
+            "recall": 0.9127246057939127,
+            "f1": 0.9540053660406287
+          }
+        }
+      },
+      "watermark": "2026-11-08 23:54:32.728843",
+      "snapshot": "2026-11-09 00:00:00",
+      "ambiguous_matches": 314,
+      "deferred_by_class": {
+        "BusinessException": 290,
+        "DelayedIngestion": 2,
+        "DataQualityDefect": 241
+      },
+      "unique_matches": 2486
+    },
+    "outage_seed1": {
+      "algorithm1": {
+        "unmatched": 50504,
+        "macro_f1": 0.9740609253330371,
+        "false_exceptions": 27,
+        "missed_exceptions": 501,
+        "abstentions": 522,
+        "true_not_exception": 28130,
+        "true_mapping_defects": 2715,
+        "true_in_transit": 25415,
+        "per_class": {
+          "BusinessException": {
+            "support": 22374,
+            "precision": 0.9987671232876713,
+            "recall": 0.9776079377849289,
+            "f1": 0.9880742648055291
+          },
+          "DelayedIngestion": {
+            "support": 25415,
+            "precision": 0.9882742500973899,
+            "recall": 0.9981900452488688,
+            "f1": 0.9932073994323186
+          },
+          "DataQualityDefect": {
+            "support": 2715,
+            "precision": 1.0,
+            "recall": 0.8883977900552487,
+            "f1": 0.9409011117612639
+          }
+        }
+      },
+      "naive": {
+        "unmatched": 50504,
+        "macro_f1": 0.20467081972611764,
+        "false_exceptions": 28130,
+        "missed_exceptions": 0,
+        "abstentions": 0,
+        "true_not_exception": 28130,
+        "true_mapping_defects": 2715,
+        "true_in_transit": 25415,
+        "per_class": {
+          "BusinessException": {
+            "support": 22374,
+            "precision": 0.4430144146998258,
+            "recall": 1.0,
+            "f1": 0.6140124591783529
+          },
+          "DelayedIngestion": {
+            "support": 25415,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DataQualityDefect": {
+            "support": 2715,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "grace_1h": {
+        "unmatched": 50504,
+        "macro_f1": 0.23273399339933995,
+        "false_exceptions": 18714,
+        "missed_exceptions": 337,
+        "abstentions": 9753,
+        "true_not_exception": 28130,
+        "true_mapping_defects": 2715,
+        "true_in_transit": 25415,
+        "per_class": {
+          "BusinessException": {
+            "support": 22374,
+            "precision": 0.5407720055949548,
+            "recall": 0.9849378743184053,
+            "f1": 0.6982019801980198
+          },
+          "DelayedIngestion": {
+            "support": 25415,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DataQualityDefect": {
+            "support": 2715,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "no_watermark": {
+        "unmatched": 50504,
+        "macro_f1": 0.9753287320758042,
+        "false_exceptions": 40,
+        "missed_exceptions": 294,
+        "abstentions": 768,
+        "true_not_exception": 28130,
+        "true_mapping_defects": 2715,
+        "true_in_transit": 25415,
+        "per_class": {
+          "BusinessException": {
+            "support": 22374,
+            "precision": 0.9981916817359855,
+            "recall": 0.9868597479216948,
+            "f1": 0.9924933698925696
+          },
+          "DelayedIngestion": {
+            "support": 25415,
+            "precision": 0.9967465481669576,
+            "recall": 0.9884713751721425,
+            "f1": 0.9925917145735791
+          },
+          "DataQualityDefect": {
+            "support": 2715,
+            "precision": 1.0,
+            "recall": 0.8883977900552487,
+            "f1": 0.9409011117612639
+          }
+        }
+      },
+      "no_status": {
+        "unmatched": 50504,
+        "macro_f1": 0.9596597739230349,
+        "false_exceptions": 156,
+        "missed_exceptions": 1481,
+        "abstentions": 647,
+        "true_not_exception": 28130,
+        "true_mapping_defects": 2715,
+        "true_in_transit": 25415,
+        "per_class": {
+          "BusinessException": {
+            "support": 22374,
+            "precision": 0.9925887215544682,
+            "recall": 0.9338070975239117,
+            "f1": 0.9623010846786265
+          },
+          "DelayedIngestion": {
+            "support": 25415,
+            "precision": 0.9565365668813944,
+            "recall": 0.9932323431044658,
+            "f1": 0.9745391371489238
+          },
+          "DataQualityDefect": {
+            "support": 2715,
+            "precision": 1.0,
+            "recall": 0.8906077348066298,
+            "f1": 0.9421390999415545
+          }
+        }
+      },
+      "no_secondary": {
+        "unmatched": 50504,
+        "macro_f1": 0.6449935206197148,
+        "false_exceptions": 33,
+        "missed_exceptions": 430,
+        "abstentions": 241,
+        "true_not_exception": 28130,
+        "true_mapping_defects": 2715,
+        "true_in_transit": 25415,
+        "per_class": {
+          "BusinessException": {
+            "support": 22374,
+            "precision": 0.9984984301770032,
+            "recall": 0.9807812639671046,
+            "f1": 0.9895605510586006
+          },
+          "DelayedIngestion": {
+            "support": 25415,
+            "precision": 0.8974404298946476,
+            "recall": 0.9988195947275231,
+            "f1": 0.9454200108005437
+          },
+          "DataQualityDefect": {
+            "support": 2715,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "match_first": {
+        "unmatched": 50504,
+        "macro_f1": 0.9718864066200079,
+        "false_exceptions": 27,
+        "missed_exceptions": 838,
+        "abstentions": 853,
+        "true_not_exception": 28130,
+        "true_mapping_defects": 2715,
+        "true_in_transit": 25415,
+        "per_class": {
+          "BusinessException": {
+            "support": 22374,
+            "precision": 0.9987478551222001,
+            "recall": 0.9625458121033342,
+            "f1": 0.9803127204861506
+          },
+          "DelayedIngestion": {
+            "support": 25415,
+            "precision": 0.9882742500973899,
+            "recall": 0.9981900452488688,
+            "f1": 0.9932073994323186
+          },
+          "DataQualityDefect": {
+            "support": 2715,
+            "precision": 1.0,
+            "recall": 0.8906077348066298,
+            "f1": 0.9421390999415545
+          }
+        }
+      },
+      "watermark": "2026-11-08 20:54:39.960131",
+      "snapshot": "2026-11-09 00:00:00",
+      "ambiguous_matches": 316,
+      "deferred_by_class": {
+        "BusinessException": 282,
+        "DelayedIngestion": 19,
+        "DataQualityDefect": 221
+      },
+      "unique_matches": 2412
+    },
+    "outage_seed2": {
+      "algorithm1": {
+        "unmatched": 50154,
+        "macro_f1": 0.9718950392571455,
+        "false_exceptions": 36,
+        "missed_exceptions": 490,
+        "abstentions": 545,
+        "true_not_exception": 27950,
+        "true_mapping_defects": 2608,
+        "true_in_transit": 25342,
+        "per_class": {
+          "BusinessException": {
+            "support": 22204,
+            "precision": 0.9983448275862069,
+            "recall": 0.9779319041614124,
+            "f1": 0.9880329435318743
+          },
+          "DelayedIngestion": {
+            "support": 25342,
+            "precision": 0.9889718822103164,
+            "recall": 0.9979086102122958,
+            "f1": 0.9934201480957713
+          },
+          "DataQualityDefect": {
+            "support": 2608,
+            "precision": 0.9995629370629371,
+            "recall": 0.8769171779141104,
+            "f1": 0.934232026143791
+          }
+        }
+      },
+      "naive": {
+        "unmatched": 50154,
+        "macro_f1": 0.2045753982512876,
+        "false_exceptions": 27950,
+        "missed_exceptions": 0,
+        "abstentions": 0,
+        "true_not_exception": 27950,
+        "true_mapping_defects": 2608,
+        "true_in_transit": 25342,
+        "per_class": {
+          "BusinessException": {
+            "support": 22204,
+            "precision": 0.4427164333851737,
+            "recall": 1.0,
+            "f1": 0.6137261947538628
+          },
+          "DelayedIngestion": {
+            "support": 25342,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DataQualityDefect": {
+            "support": 2608,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "grace_1h": {
+        "unmatched": 50154,
+        "macro_f1": 0.2328067655975746,
+        "false_exceptions": 18581,
+        "missed_exceptions": 319,
+        "abstentions": 9688,
+        "true_not_exception": 27950,
+        "true_mapping_defects": 2608,
+        "true_in_transit": 25342,
+        "per_class": {
+          "BusinessException": {
+            "support": 22204,
+            "precision": 0.5408243957890575,
+            "recall": 0.9856332192397766,
+            "f1": 0.6984202967927238
+          },
+          "DelayedIngestion": {
+            "support": 25342,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DataQualityDefect": {
+            "support": 2608,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "no_watermark": {
+        "unmatched": 50154,
+        "macro_f1": 0.9727714053067644,
+        "false_exceptions": 46,
+        "missed_exceptions": 297,
+        "abstentions": 826,
+        "true_not_exception": 27950,
+        "true_mapping_defects": 2608,
+        "true_in_transit": 25342,
+        "per_class": {
+          "BusinessException": {
+            "support": 22204,
+            "precision": 0.9979046144034984,
+            "recall": 0.9866240317059989,
+            "f1": 0.9922322621554907
+          },
+          "DelayedIngestion": {
+            "support": 25342,
+            "precision": 0.9968908199465859,
+            "recall": 0.9868597585036698,
+            "f1": 0.9918499276210118
+          },
+          "DataQualityDefect": {
+            "support": 2608,
+            "precision": 0.9995629370629371,
+            "recall": 0.8769171779141104,
+            "f1": 0.934232026143791
+          }
+        }
+      },
+      "no_status": {
+        "unmatched": 50154,
+        "macro_f1": 0.957656766481631,
+        "false_exceptions": 157,
+        "missed_exceptions": 1447,
+        "abstentions": 679,
+        "true_not_exception": 27950,
+        "true_mapping_defects": 2608,
+        "true_in_transit": 25342,
+        "per_class": {
+          "BusinessException": {
+            "support": 22204,
+            "precision": 0.9924930668451755,
+            "recall": 0.9348315618807422,
+            "f1": 0.9627997588014287
+          },
+          "DelayedIngestion": {
+            "support": 25342,
+            "precision": 0.9582746411847566,
+            "recall": 0.9932523084208034,
+            "f1": 0.9754500184076421
+          },
+          "DataQualityDefect": {
+            "support": 2608,
+            "precision": 0.9986922406277245,
+            "recall": 0.8784509202453987,
+            "f1": 0.9347205222358221
+          }
+        }
+      },
+      "no_secondary": {
+        "unmatched": 50154,
+        "macro_f1": 0.6456573240812591,
+        "false_exceptions": 40,
+        "missed_exceptions": 409,
+        "abstentions": 228,
+        "true_not_exception": 27950,
+        "true_mapping_defects": 2608,
+        "true_in_transit": 25342,
+        "per_class": {
+          "BusinessException": {
+            "support": 22204,
+            "precision": 0.9981680787726128,
+            "recall": 0.9815798955143218,
+            "f1": 0.9898044914734667
+          },
+          "DelayedIngestion": {
+            "support": 25342,
+            "precision": 0.9008223274358336,
+            "recall": 0.9985399731670744,
+            "f1": 0.9471674807703105
+          },
+          "DataQualityDefect": {
+            "support": 2608,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "match_first": {
+        "unmatched": 50154,
+        "macro_f1": 0.9694438086725268,
+        "false_exceptions": 36,
+        "missed_exceptions": 828,
+        "abstentions": 877,
+        "true_not_exception": 27950,
+        "true_mapping_defects": 2608,
+        "true_in_transit": 25342,
+        "per_class": {
+          "BusinessException": {
+            "support": 22204,
+            "precision": 0.9983186997945077,
+            "recall": 0.9627094217258152,
+            "f1": 0.9801907556859868
+          },
+          "DelayedIngestion": {
+            "support": 25342,
+            "precision": 0.9889718822103164,
+            "recall": 0.9979086102122958,
+            "f1": 0.9934201480957713
+          },
+          "DataQualityDefect": {
+            "support": 2608,
+            "precision": 0.9986922406277245,
+            "recall": 0.8784509202453987,
+            "f1": 0.9347205222358221
+          }
+        }
+      },
+      "watermark": "2026-11-08 20:54:34.608039",
+      "snapshot": "2026-11-09 00:00:00",
+      "ambiguous_matches": 347,
+      "deferred_by_class": {
+        "BusinessException": 286,
+        "DelayedIngestion": 16,
+        "DataQualityDefect": 243
+      },
+      "unique_matches": 2288
+    },
+    "outage_seed3": {
+      "algorithm1": {
+        "unmatched": 50426,
+        "macro_f1": 0.9735933014327837,
+        "false_exceptions": 39,
+        "missed_exceptions": 488,
+        "abstentions": 522,
+        "true_not_exception": 28140,
+        "true_mapping_defects": 2727,
+        "true_in_transit": 25413,
+        "per_class": {
+          "BusinessException": {
+            "support": 22286,
+            "precision": 0.9982140403901635,
+            "recall": 0.9781028448353226,
+            "f1": 0.9880561158579426
+          },
+          "DelayedIngestion": {
+            "support": 25413,
+            "precision": 0.9887728052393575,
+            "recall": 0.9980718529886279,
+            "f1": 0.9934005679036522
+          },
+          "DataQualityDefect": {
+            "support": 2727,
+            "precision": 1.0,
+            "recall": 0.8855885588558856,
+            "f1": 0.9393232205367561
+          }
+        }
+      },
+      "naive": {
+        "unmatched": 50426,
+        "macro_f1": 0.20433124289434115,
+        "false_exceptions": 28140,
+        "missed_exceptions": 0,
+        "abstentions": 0,
+        "true_not_exception": 28140,
+        "true_mapping_defects": 2727,
+        "true_in_transit": 25413,
+        "per_class": {
+          "BusinessException": {
+            "support": 22286,
+            "precision": 0.4419545472573672,
+            "recall": 1.0,
+            "f1": 0.6129937286830235
+          },
+          "DelayedIngestion": {
+            "support": 25413,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DataQualityDefect": {
+            "support": 2727,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "grace_1h": {
+        "unmatched": 50426,
+        "macro_f1": 0.23280153970955478,
+        "false_exceptions": 18629,
+        "missed_exceptions": 332,
+        "abstentions": 9843,
+        "true_not_exception": 28140,
+        "true_mapping_defects": 2727,
+        "true_in_transit": 25413,
+        "per_class": {
+          "BusinessException": {
+            "support": 22286,
+            "precision": 0.5409654288741591,
+            "recall": 0.9851027550928835,
+            "f1": 0.6984046191286644
+          },
+          "DelayedIngestion": {
+            "support": 25413,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DataQualityDefect": {
+            "support": 2727,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "no_watermark": {
+        "unmatched": 50426,
+        "macro_f1": 0.9745537709090722,
+        "false_exceptions": 54,
+        "missed_exceptions": 288,
+        "abstentions": 796,
+        "true_not_exception": 28140,
+        "true_mapping_defects": 2727,
+        "true_in_transit": 25413,
+        "per_class": {
+          "BusinessException": {
+            "support": 22286,
+            "precision": 0.9975512425176855,
+            "recall": 0.9870770887552723,
+            "f1": 0.9922865262303217
+          },
+          "DelayedIngestion": {
+            "support": 25413,
+            "precision": 0.996979692405516,
+            "recall": 0.9871719198835242,
+            "f1": 0.9920515659601391
+          },
+          "DataQualityDefect": {
+            "support": 2727,
+            "precision": 1.0,
+            "recall": 0.8855885588558856,
+            "f1": 0.9393232205367561
+          }
+        }
+      },
+      "no_status": {
+        "unmatched": 50426,
+        "macro_f1": 0.9594391635474029,
+        "false_exceptions": 142,
+        "missed_exceptions": 1434,
+        "abstentions": 603,
+        "true_not_exception": 28140,
+        "true_mapping_defects": 2727,
+        "true_in_transit": 25413,
+        "per_class": {
+          "BusinessException": {
+            "support": 22286,
+            "precision": 0.9932361627131562,
+            "recall": 0.9356546710939604,
+            "f1": 0.9635859519408503
+          },
+          "DelayedIngestion": {
+            "support": 25413,
+            "precision": 0.9565694812570996,
+            "recall": 0.9940975091488609,
+            "f1": 0.9749725025567799
+          },
+          "DataQualityDefect": {
+            "support": 2727,
+            "precision": 0.9995866060355518,
+            "recall": 0.8866886688668867,
+            "f1": 0.9397590361445782
+          }
+        }
+      },
+      "no_secondary": {
+        "unmatched": 50426,
+        "macro_f1": 0.6447792301526566,
+        "false_exceptions": 42,
+        "missed_exceptions": 424,
+        "abstentions": 231,
+        "true_not_exception": 28140,
+        "true_mapping_defects": 2727,
+        "true_in_transit": 25413,
+        "per_class": {
+          "BusinessException": {
+            "support": 22286,
+            "precision": 0.998082542001461,
+            "recall": 0.9809746028897065,
+            "f1": 0.9894546277438333
+          },
+          "DelayedIngestion": {
+            "support": 25413,
+            "precision": 0.8968223109822911,
+            "recall": 0.9983866525006886,
+            "f1": 0.9448830627141366
+          },
+          "DataQualityDefect": {
+            "support": 2727,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "match_first": {
+        "unmatched": 50426,
+        "macro_f1": 0.9714913995804947,
+        "false_exceptions": 39,
+        "missed_exceptions": 780,
+        "abstentions": 810,
+        "true_not_exception": 28140,
+        "true_mapping_defects": 2727,
+        "true_in_transit": 25413,
+        "per_class": {
+          "BusinessException": {
+            "support": 22286,
+            "precision": 0.9981898352285913,
+            "recall": 0.965000448712196,
+            "f1": 0.9813145946932537
+          },
+          "DelayedIngestion": {
+            "support": 25413,
+            "precision": 0.9887728052393575,
+            "recall": 0.9980718529886279,
+            "f1": 0.9934005679036522
+          },
+          "DataQualityDefect": {
+            "support": 2727,
+            "precision": 0.9995866060355518,
+            "recall": 0.8866886688668867,
+            "f1": 0.9397590361445782
+          }
+        }
+      },
+      "watermark": "2026-11-08 20:54:36.818437",
+      "snapshot": "2026-11-09 00:00:00",
+      "ambiguous_matches": 315,
+      "deferred_by_class": {
+        "BusinessException": 276,
+        "DelayedIngestion": 10,
+        "DataQualityDefect": 236
+      },
+      "unique_matches": 2415
+    }
+  },
+  "summary": {
+    "healthy/algorithm1": {
+      "macro_f1_mean": 0.9716916777332542,
+      "macro_f1_sd": 0.002321071343795539,
+      "false_exceptions_mean": 0,
+      "missed_exceptions_mean": 300.6666666666667,
+      "abstentions_mean": 532,
+      "unmatched_mean": 25134.333333333332,
+      "true_not_exception_mean": 2846.3333333333335,
+      "true_mapping_defects_mean": 2683.3333333333335,
+      "true_in_transit_mean": 163,
+      "per_class_mean": {
+        "BusinessException": {
+          "precision": 1.0,
+          "recall": 0.9865096940781688,
+          "f1": 0.9932090338495712
+        },
+        "DelayedIngestion": {
+          "precision": 0.9562485703130778,
+          "recall": 0.9796104536489152,
+          "f1": 0.9677840132618536
+        },
+        "DataQualityDefect": {
+          "precision": 1.0,
+          "recall": 0.9122121196610881,
+          "f1": 0.9540819860883382
+        }
+      }
+    },
+    "healthy/naive": {
+      "macro_f1_mean": 0.31332723411123475,
+      "macro_f1_sd": 0.00028164747071576064,
+      "false_exceptions_mean": 2846.3333333333335,
+      "missed_exceptions_mean": 0,
+      "abstentions_mean": 0,
+      "unmatched_mean": 25134.333333333332,
+      "true_not_exception_mean": 2846.3333333333335,
+      "true_mapping_defects_mean": 2683.3333333333335,
+      "true_in_transit_mean": 163,
+      "per_class_mean": {
+        "BusinessException": {
+          "precision": 0.8867610829983177,
+          "recall": 1.0,
+          "f1": 0.9399817023337044
+        },
+        "DelayedIngestion": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "DataQualityDefect": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "healthy/grace_1h": {
+      "macro_f1_mean": 0.3112464311005199,
+      "macro_f1_sd": 0.0003341311256800828,
+      "false_exceptions_mean": 2787.3333333333335,
+      "missed_exceptions_mean": 329.3333333333333,
+      "abstentions_mean": 388.3333333333333,
+      "unmatched_mean": 25134.333333333332,
+      "true_not_exception_mean": 2846.3333333333335,
+      "true_mapping_defects_mean": 2683.3333333333335,
+      "true_in_transit_mean": 163,
+      "per_class_mean": {
+        "BusinessException": {
+          "precision": 0.8873686595024852,
+          "recall": 0.9852246162170218,
+          "f1": 0.9337392933015598
+        },
+        "DelayedIngestion": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "DataQualityDefect": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "healthy/no_watermark": {
+      "macro_f1_mean": 0.9766218334130377,
+      "macro_f1_sd": 0.0017464414165402884,
+      "false_exceptions_mean": 1.3333333333333333,
+      "missed_exceptions_mean": 294,
+      "abstentions_mean": 532.3333333333334,
+      "unmatched_mean": 25134.333333333332,
+      "true_not_exception_mean": 2846.3333333333335,
+      "true_mapping_defects_mean": 2683.3333333333335,
+      "true_in_transit_mean": 163,
+      "per_class_mean": {
+        "BusinessException": {
+          "precision": 0.9999393824541587,
+          "recall": 0.9868088104029354,
+          "f1": 0.993330698862139
+        },
+        "DelayedIngestion": {
+          "precision": 0.9959839357429718,
+          "recall": 0.9693047337278107,
+          "f1": 0.9824528152886361
+        },
+        "DataQualityDefect": {
+          "precision": 1.0,
+          "recall": 0.9122121196610881,
+          "f1": 0.9540819860883382
+        }
+      }
+    },
+    "healthy/no_status": {
+      "macro_f1_mean": 0.6971949057376191,
+      "macro_f1_sd": 0.007021489022814316,
+      "false_exceptions_mean": 146.33333333333334,
+      "missed_exceptions_mean": 434.3333333333333,
+      "abstentions_mean": 635,
+      "unmatched_mean": 25134.333333333332,
+      "true_not_exception_mean": 2846.3333333333335,
+      "true_mapping_defects_mean": 2683.3333333333335,
+      "true_in_transit_mean": 163,
+      "per_class_mean": {
+        "BusinessException": {
+          "precision": 0.9933480729705069,
+          "recall": 0.9805118208603926,
+          "f1": 0.9868879017487273
+        },
+        "DelayedIngestion": {
+          "precision": 0.3434650455927052,
+          "recall": 0.09603057199211046,
+          "f1": 0.15004411069126233
+        },
+        "DataQualityDefect": {
+          "precision": 0.999317664808212,
+          "recall": 0.9138267186923116,
+          "f1": 0.9546527047728677
+        }
+      }
+    },
+    "healthy/no_secondary": {
+      "macro_f1_mean": 0.3677129681488802,
+      "macro_f1_sd": 0.0017705921445120463,
+      "false_exceptions_mean": 4.333333333333333,
+      "missed_exceptions_mean": 222.66666666666666,
+      "abstentions_mean": 245,
+      "unmatched_mean": 25134.333333333332,
+      "true_not_exception_mean": 2846.3333333333335,
+      "true_mapping_defects_mean": 2683.3333333333335,
+      "true_in_transit_mean": 163,
+      "per_class_mean": {
+        "BusinessException": {
+          "precision": 0.9998037685842507,
+          "recall": 0.990009928635663,
+          "f1": 0.9948827425699402
+        },
+        "DelayedIngestion": {
+          "precision": 0.057265987241255034,
+          "recall": 0.9895833333333334,
+          "f1": 0.1082561618767005
+        },
+        "DataQualityDefect": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "healthy/match_first": {
+      "macro_f1_mean": 0.9694103827650564,
+      "macro_f1_sd": 0.002444749119678215,
+      "false_exceptions_mean": 0,
+      "missed_exceptions_mean": 624.3333333333334,
+      "abstentions_mean": 849.6666666666666,
+      "unmatched_mean": 25134.333333333332,
+      "true_not_exception_mean": 2846.3333333333335,
+      "true_mapping_defects_mean": 2683.3333333333335,
+      "true_in_transit_mean": 163,
+      "per_class_mean": {
+        "BusinessException": {
+          "precision": 1.0,
+          "recall": 0.9719874205648076,
+          "f1": 0.9857944302604483
+        },
+        "DelayedIngestion": {
+          "precision": 0.9562485703130778,
+          "recall": 0.9796104536489152,
+          "f1": 0.9677840132618536
+        },
+        "DataQualityDefect": {
+          "precision": 0.999317664808212,
+          "recall": 0.9138267186923116,
+          "f1": 0.9546527047728677
+        }
+      }
+    },
+    "outage/algorithm1": {
+      "macro_f1_mean": 0.9731830886743221,
+      "macro_f1_sd": 0.0009305810026855277,
+      "false_exceptions_mean": 34,
+      "missed_exceptions_mean": 493,
+      "abstentions_mean": 529.6666666666666,
+      "unmatched_mean": 50361.333333333336,
+      "true_not_exception_mean": 28073.333333333332,
+      "true_mapping_defects_mean": 2683.3333333333335,
+      "true_in_transit_mean": 25390,
+      "per_class_mean": {
+        "BusinessException": {
+          "precision": 0.9984419970880138,
+          "recall": 0.977880895593888,
+          "f1": 0.9880544413984487
+        },
+        "DelayedIngestion": {
+          "precision": 0.9886729791823546,
+          "recall": 0.9980568361499308,
+          "f1": 0.993342705143914
+        },
+        "DataQualityDefect": {
+          "precision": 0.9998543123543123,
+          "recall": 0.8836345089417482,
+          "f1": 0.9381521194806036
+        }
+      }
+    },
+    "outage/naive": {
+      "macro_f1_mean": 0.20452582029058214,
+      "macro_f1_sd": 0.0001429955402815624,
+      "false_exceptions_mean": 28073.333333333332,
+      "missed_exceptions_mean": 0,
+      "abstentions_mean": 0,
+      "unmatched_mean": 50361.333333333336,
+      "true_not_exception_mean": 28073.333333333332,
+      "true_mapping_defects_mean": 2683.3333333333335,
+      "true_in_transit_mean": 25390,
+      "per_class_mean": {
+        "BusinessException": {
+          "precision": 0.4425617984474556,
+          "recall": 1.0,
+          "f1": 0.6135774608717464
+        },
+        "DelayedIngestion": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "DataQualityDefect": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "outage/grace_1h": {
+      "macro_f1_mean": 0.23278076623548977,
+      "macro_f1_sd": 3.3142129558642496e-05,
+      "false_exceptions_mean": 18641.333333333332,
+      "missed_exceptions_mean": 329.3333333333333,
+      "abstentions_mean": 9761.333333333334,
+      "unmatched_mean": 50361.333333333336,
+      "true_not_exception_mean": 28073.333333333332,
+      "true_mapping_defects_mean": 2683.3333333333335,
+      "true_in_transit_mean": 25390,
+      "per_class_mean": {
+        "BusinessException": {
+          "precision": 0.5408539434193904,
+          "recall": 0.9852246162170218,
+          "f1": 0.6983422987064694
+        },
+        "DelayedIngestion": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "DataQualityDefect": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "outage/no_watermark": {
+      "macro_f1_mean": 0.974217969430547,
+      "macro_f1_sd": 0.0010706857695410765,
+      "false_exceptions_mean": 46.666666666666664,
+      "missed_exceptions_mean": 293,
+      "abstentions_mean": 796.6666666666666,
+      "unmatched_mean": 50361.333333333336,
+      "true_not_exception_mean": 28073.333333333332,
+      "true_mapping_defects_mean": 2683.3333333333335,
+      "true_in_transit_mean": 25390,
+      "per_class_mean": {
+        "BusinessException": {
+          "precision": 0.9978825128857232,
+          "recall": 0.986853622794322,
+          "f1": 0.992337386092794
+        },
+        "DelayedIngestion": {
+          "precision": 0.9968723535063532,
+          "recall": 0.9875010178531122,
+          "f1": 0.9921644027182434
+        },
+        "DataQualityDefect": {
+          "precision": 0.9998543123543123,
+          "recall": 0.8836345089417482,
+          "f1": 0.9381521194806036
+        }
+      }
+    },
+    "outage/no_status": {
+      "macro_f1_mean": 0.958918567984023,
+      "macro_f1_sd": 0.0008967625133549491,
+      "false_exceptions_mean": 151.66666666666666,
+      "missed_exceptions_mean": 1454,
+      "abstentions_mean": 643,
+      "unmatched_mean": 50361.333333333336,
+      "true_not_exception_mean": 28073.333333333332,
+      "true_mapping_defects_mean": 2683.3333333333335,
+      "true_in_transit_mean": 25390,
+      "per_class_mean": {
+        "BusinessException": {
+          "precision": 0.9927726503709333,
+          "recall": 0.9347644434995381,
+          "f1": 0.9628955984736352
+        },
+        "DelayedIngestion": {
+          "precision": 0.9571268964410835,
+          "recall": 0.9935273868913767,
+          "f1": 0.9749872193711153
+        },
+        "DataQualityDefect": {
+          "precision": 0.9994262822210921,
+          "recall": 0.8852491079729717,
+          "f1": 0.9388728861073183
+        }
+      }
+    },
+    "outage/no_secondary": {
+      "macro_f1_mean": 0.6451433582845435,
+      "macro_f1_sd": 0.00037380987254050704,
+      "false_exceptions_mean": 38.333333333333336,
+      "missed_exceptions_mean": 421,
+      "abstentions_mean": 233.33333333333334,
+      "unmatched_mean": 50361.333333333336,
+      "true_not_exception_mean": 28073.333333333332,
+      "true_mapping_defects_mean": 2683.3333333333335,
+      "true_in_transit_mean": 25390,
+      "per_class_mean": {
+        "BusinessException": {
+          "precision": 0.998249683650359,
+          "recall": 0.9811119207903777,
+          "f1": 0.9896065567586335
+        },
+        "DelayedIngestion": {
+          "precision": 0.8983616894375908,
+          "recall": 0.9985820734650954,
+          "f1": 0.945823518094997
+        },
+        "DataQualityDefect": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "outage/match_first": {
+      "macro_f1_mean": 0.9709405382910098,
+      "macro_f1_sd": 0.0010705628748309585,
+      "false_exceptions_mean": 34,
+      "missed_exceptions_mean": 815.3333333333334,
+      "abstentions_mean": 846.6666666666666,
+      "unmatched_mean": 50361.333333333336,
+      "true_not_exception_mean": 28073.333333333332,
+      "true_mapping_defects_mean": 2683.3333333333335,
+      "true_in_transit_mean": 25390,
+      "per_class_mean": {
+        "BusinessException": {
+          "precision": 0.9984187967150997,
+          "recall": 0.9634185608471152,
+          "f1": 0.980606023621797
+        },
+        "DelayedIngestion": {
+          "precision": 0.9886729791823546,
+          "recall": 0.9980568361499308,
+          "f1": 0.993342705143914
+        },
+        "DataQualityDefect": {
+          "precision": 0.9994262822210921,
+          "recall": 0.8852491079729717,
+          "f1": 0.9388728861073183
+        }
+      }
+    }
+  }
+}
